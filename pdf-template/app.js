@@ -116,11 +116,11 @@ import { recordOutcome } from './render-outcome.js';
         var company = pick(e.company, lang);
         var box = el('article', 'employer');
         if (e === profile.mainJob) {
-            box.appendChild(strip('strip-main', company, profile.employerYears(e)));
+            box.appendChild(strip('strip-main', company, profile.employerYears(e, lang)));
         } else {
             var head = el('div', 'employer-head');
             head.appendChild(el('h3', 'employer-name', company));
-            head.appendChild(el('span', 'date', profile.employerYears(e)));
+            head.appendChild(el('span', 'date', profile.employerYears(e, lang)));
             box.appendChild(head);
         }
 

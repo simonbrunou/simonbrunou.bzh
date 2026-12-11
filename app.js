@@ -184,7 +184,7 @@ import profile, { pick as pickLang, visitorLang } from "./profile.js";
 
         var head = el("div", "job-head");
         head.appendChild(el("h3", "display job-co", pick(job.company)));
-        if (isMain) head.appendChild(el("span", "year", profile.employerYears(job)));
+        if (isMain) head.appendChild(el("span", "year", profile.employerYears(job, lang)));
         grid.appendChild(head);
 
         var meta = el("ul", "job-meta");

@@ -46,21 +46,38 @@ function isFeatured(project) {
     return Boolean(project.shots && project.shots.length);
 }
 
-// A job runs from its first position's start to its last one's end
-// (positions run oldest first).
-function jobDates(job) {
-    return [job.positions[0].startDate, job.positions[job.positions.length - 1].endDate];
+// The end of a position Simon still holds (`current: true` in data.js), and
+// the word before the start year of a job he still holds.
+const PRESENT = { en: "Present", fr: "Aujourd'hui" };
+const SINCE = { en: "Since", fr: "Depuis" };
+
+// This month, like "2026-12".
+function thisMonth() {
+    const now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
 }
 
-// Months the job lasted.
-function tenure(job) {
-    const [start, end] = jobDates(job).map((date) => date.split("-"));
+// The last position of a job (positions run oldest first).
+function lastPosition(job) {
+    return job.positions[job.positions.length - 1];
+}
+
+// Months the job lasted, up to `today` for a job Simon still holds.
+function tenure(job, today) {
+    const last = lastPosition(job);
+    const [start, end] = [job.positions[0].startDate, last.current ? today : last.endDate].map((date) =>
+        date.split("-"),
+    );
     return (end[0] - start[0]) * 12 + (end[1] - start[1]);
 }
 
-// "2017–2025", or "2025" when the job started and ended the same year.
-function employerYears(job) {
-    const [from, to] = jobDates(job).map((date) => date.slice(0, 4));
+// "2017–2025", or "2025" when the job started and ended the same year, or
+// "Since 2026" ("Depuis 2026") for a job Simon still holds.
+function employerYears(job, lang) {
+    const from = job.positions[0].startDate.slice(0, 4);
+    const last = lastPosition(job);
+    if (last.current) return pick(SINCE, lang) + " " + from;
+    const to = last.endDate.slice(0, 4);
     return from === to ? from : from + "–" + to;
 }
 
@@ -69,15 +86,18 @@ function monthYear(date, lang) {
     return pick(MONTHS, lang)[month - 1] + " " + year;
 }
 
-// "Feb 2025 – Jul 2025" in English, "Février 2025 – Juillet 2025" in French.
+// "Feb 2025 – Jul 2025" in English, "Février 2025 – Juillet 2025" in French,
+// "Jun 2026 – Present" ("Juin 2026 – Aujourd'hui") for a current position.
 function period(position, lang) {
-    return monthYear(position.startDate, lang) + " – " + monthYear(position.endDate, lang);
+    const end = position.current ? pick(PRESENT, lang) : monthYear(position.endDate, lang);
+    return monthYear(position.startDate, lang) + " – " + end;
 }
 
 // Checks the shape of data and returns the Profile. Throws on the first
 // field a renderer needs and data lacks, naming its owner:
-// "data.js: projects[cinder].stack is missing".
-export function createProfile(data) {
+// "data.js: projects[cinder].stack is missing". `today` ("2026-12") ends a
+// current position when the Main job is worked out; tests pass a fixed one.
+export function createProfile(data, today = thisMonth()) {
     checkShape(data);
 
     // Bands alternate sides by position among the Featured projects: the
@@ -89,7 +109,7 @@ export function createProfile(data) {
     }
 
     // The Main job: the longest-held one; the first one listed wins a tie.
-    const mainJob = data.experience.reduce((main, job) => (tenure(job) > tenure(main) ? job : main));
+    const mainJob = data.experience.reduce((main, job) => (tenure(job, today) > tenure(main, today) ? job : main));
 
     // "Saint-Nolff, Brittany, France".
     function location(lang) {
@@ -134,7 +154,8 @@ export function createProfile(data) {
                     "@type": "Role",
                     roleName: pick(pos.role, lang),
                     startDate: pos.startDate,
-                    endDate: pos.endDate,
+                    // A current position has no end.
+                    ...(pos.current ? {} : { endDate: pos.endDate }),
                     description: pick(pos.description, lang).join(". "),
                     worksFor: {
                         "@type": "Organization",
@@ -252,8 +273,15 @@ function checkShape(data) {
             const p = `${at}.positions[${j}]`;
             text(pos.role, `${p}.role`);
             month(pos.startDate, `${p}.startDate`);
-            month(pos.endDate, `${p}.endDate`);
-            if (pos.endDate < pos.startDate) fail(p, "ends before it starts");
+            if (pos.current === undefined) {
+                month(pos.endDate, `${p}.endDate`);
+                if (pos.endDate < pos.startDate) fail(p, "ends before it starts");
+            } else {
+                // A position Simon still holds: `current: true` and no endDate.
+                if (pos.current !== true) fail(`${p}.current`, "must be true or left out");
+                if (pos.endDate !== undefined) fail(p, "is current, so it takes no endDate");
+                if (j !== job.positions.length - 1) fail(p, "is current, so it must be the job's last position");
+            }
             lines(pos.description, `${p}.description`);
         });
         // The Main job and the employer years read the first and last position.

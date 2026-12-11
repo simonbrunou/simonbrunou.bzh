@@ -31,11 +31,11 @@ export default {
     // One paragraph per entry.
     about: {
         en: [
-            "I'm Simon. For eight years at BYSTAMP I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
+            "I'm Simon. Since June 2026 I've been a fullstack developer at Medaviz, a French telemedicine platform. Before that, for eight years at BYSTAMP, I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
             "This year I shipped three products of my own. I live in Saint-Nolff, near Vannes, and spend the rest of my time cycling, climbing, making coffee and running a homelab.",
         ],
         fr: [
-            "Je suis Simon. Pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
+            "Je suis Simon. Depuis juin 2026, je suis développeur fullstack chez Medaviz, une plateforme française de télémédecine. Avant cela, pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
             "Cette année, j'ai sorti trois produits personnels. J'habite à Saint-Nolff, près de Vannes. Le reste du temps, je fais du vélo, de l'escalade, du café, et je m'occupe de mon homelab.",
         ],
     },
@@ -157,8 +157,37 @@ export default {
     ],
 
     // Newest first. Each entry is one employer; its positions run oldest
-    // first, so a promotion reads top to bottom.
+    // first, so a promotion reads top to bottom. A position Simon still
+    // holds takes `current: true` and no endDate; it must be the last one.
     experience: [
+        {
+            company: { en: "Medaviz", fr: "Medaviz" },
+            summary: {
+                en: "Telemedicine platform: video consultations, tele-expertise, scheduling. Features in Symfony and React, an AI transcription assistant, security fixes and CI.",
+                fr: "Plateforme de télémédecine\u00a0: téléconsultation vidéo, téléexpertise, prise de rendez-vous. Fonctionnalités Symfony et React, assistant de transcription par IA, correctifs de sécurité et CI.",
+            },
+            positions: [
+                {
+                    role: { en: "Fullstack developer", fr: "Développeur fullstack" },
+                    startDate: "2026-06",
+                    current: true,
+                    description: {
+                        en: [
+                            "AI assistant that transcribes video consultations and drafts the report (NestJS), not yet released",
+                            "Symfony 7 and React 19 features: report autosave, shared patients in tele-expertise, video shifts",
+                            "Security and GDPR: access control in the Socket.IO service, secrets kept out of audit logs",
+                            "CI and docs: Trivy image scans, end-to-end tests on k3d, handbook pages, ADRs, AI agent conventions",
+                        ],
+                        fr: [
+                            "Assistant IA qui transcrit la téléconsultation et rédige le compte rendu (NestJS), pas encore livré",
+                            "Fonctionnalités Symfony 7 et React 19\u00a0: sauvegarde auto du compte rendu, téléexpertise, vacations",
+                            "Sécurité et RGPD\u00a0: contrôle d'accès du temps réel (Socket.IO), secrets hors des journaux d'audit",
+                            "CI et documentation\u00a0: scan Trivy, tests de bout en bout sur k3d, handbook, ADR, règles des agents IA",
+                        ],
+                    },
+                },
+            ],
+        },
         {
             company: {
                 en: "Confidential Startup",
@@ -218,8 +247,7 @@ export default {
                     endDate: "2025-02",
                     description: {
                         en: [
-                            "PDF signing app: Android (Kotlin) and iOS (Swift) mobile apps, then Flutter (Dart), for signing PDF documents via a Bluetooth-connected stamp",
-                            "PDF signing app: desktop applications for Windows, macOS and Linux with React and Electron",
+                            "PDF signing app for a Bluetooth-connected stamp: Android (Kotlin) and iOS (Swift) apps, then Flutter (Dart), and desktop apps for Windows, macOS and Linux with React and Electron",
                             "Connected device management: onboarding flows, Bluetooth pairing, firmware updates (OTA) and stamp configuration on mobile and desktop",
                             "Development and maintenance of backend web-services in Java/Kotlin with Spring Boot, then migration to Rust: account, document and signature management",
                             "Middleware development in Rust and C for low-level communication with the connected stamp",
@@ -231,8 +259,7 @@ export default {
                             "Presentations at IUT de Vannes: career path sharing and student mentoring",
                         ],
                         fr: [
-                            "Application de signature de PDF\u00a0: développement d'applications mobiles Android (Kotlin) et iOS (Swift), puis Flutter (Dart), permettant la signature de documents PDF via un tampon connecté en Bluetooth",
-                            "Application de signature de PDF\u00a0: développement d'applications desktop Windows, macOS et Linux avec React et Electron",
+                            "Application de signature de PDF via un tampon connecté en Bluetooth\u00a0: applications Android (Kotlin) et iOS (Swift), puis Flutter (Dart), et applications desktop Windows, macOS et Linux en React et Electron",
                             "Gestion de l'objet connecté\u00a0: développement des parcours d'onboarding, d'appairage Bluetooth, de mises à jour firmware (OTA) et de configuration du tampon connecté sur mobile et desktop",
                             "Développement et maintenance du backend (web services) en Java/Kotlin avec Spring Boot, puis migration vers Rust\u00a0: gestion des comptes, des documents et des signatures",
                             "Développement de middleware en Rust et C pour la communication de bas niveau avec le tampon connecté",
@@ -242,30 +269,6 @@ export default {
                             "Observabilité\u00a0: intégration de Sentry sur l'ensemble des applications (mobile, desktop, backend, SDK) pour le suivi des erreurs et des performances et le signalement des plantages",
                             "Encadrement d'alternants en tant que maître d'apprentissage",
                             "Interventions à l'IUT de Vannes\u00a0: présentation de parcours et accompagnement d'étudiants",
-                        ],
-                    },
-                },
-            ],
-        },
-        {
-            company: { en: "IUT de Vannes", fr: "IUT de Vannes" },
-            summary: {
-                en: "Android app for the school's open days, with a PHP backend.",
-                fr: "Application Android pour les journées portes ouvertes de l'IUT, avec un backend PHP.",
-            },
-            positions: [
-                {
-                    role: { en: "Intern", fr: "Stage" },
-                    startDate: "2014-03",
-                    endDate: "2014-06",
-                    description: {
-                        en: [
-                            "Maintenance and evolution of a native Android app presenting the IUT for open days and trade fairs",
-                            "PHP backend development",
-                        ],
-                        fr: [
-                            "Maintenance et évolution d'une application Android native de présentation de l'IUT pour les salons et journées portes ouvertes",
-                            "Backend en PHP",
                         ],
                     },
                 },
@@ -282,6 +285,7 @@ export default {
             "Java",
             "JavaScript",
             "TypeScript",
+            "PHP",
             "Python",
             "C",
         ],
@@ -294,11 +298,14 @@ export default {
             "Electron",
             "Angular",
             "Spring Boot",
+            "Symfony",
             "Node.js",
+            "NestJS",
         ],
         tools: [
             "Git",
             "Docker",
+            "Kubernetes",
             "Proxmox",
             "GitLab CI/CD",
             "Terraform",

@@ -52,22 +52,35 @@ test("the Main job is the longest-held one", () => {
 test("on a tie for the Main job, the first one listed wins", () => {
     const tied = copy((d) => {
         // BYSTAMP runs from 2017-01 to 2025-02.
-        d.experience[0].positions = [{ ...d.experience[0].positions[0], startDate: "2017-01", endDate: "2025-02" }];
+        d.experience[1].positions = [{ ...d.experience[1].positions[0], startDate: "2017-01", endDate: "2025-02" }];
     });
     assert.equal(createProfile(tied).mainJob.company.en, "Confidential Startup");
 });
 
+test("a current job counts up to today when the Main job is worked out", () => {
+    // Medaviz starts in 2026-06; BYSTAMP lasted 97 months. In 2034-07 they
+    // tie, and Medaviz, listed first, wins.
+    assert.equal(createProfile(data, "2026-12").mainJob.company.en, "BYSTAMP");
+    assert.equal(createProfile(data, "2034-06").mainJob.company.en, "BYSTAMP");
+    assert.equal(createProfile(data, "2034-07").mainJob.company.en, "Medaviz");
+});
+
 test("an employer's years collapse when they start and end in the same year", () => {
-    assert.deepEqual(data.experience.map(profile.employerYears), ["2025", "2017–2025", "2014"]);
+    assert.deepEqual(
+        data.experience.map((job) => profile.employerYears(job, "en")),
+        ["Since 2026", "2025", "2017–2025"],
+    );
+    assert.equal(profile.employerYears(data.experience[0], "fr"), "Depuis 2026");
 });
 
 test("a position's period is derived from its dates, in both languages", () => {
-    // The literals data.js held before the periods were derived.
+    // The literals data.js held before the periods were derived, after the
+    // current position.
     const periods = [
+        { en: "Jun 2026 – Present", fr: "Juin 2026 – Aujourd'hui" },
         { en: "Feb 2025 – Jul 2025", fr: "Février 2025 – Juillet 2025" },
         { en: "Jan 2017 – Jul 2017", fr: "Janvier 2017 – Juillet 2017" },
         { en: "Jul 2017 – Feb 2025", fr: "Juillet 2017 – Février 2025" },
-        { en: "Mar 2014 – Jun 2014", fr: "Mars 2014 – Juin 2014" },
     ];
     const positions = data.experience.flatMap((job) => job.positions);
     assert.equal(positions.length, periods.length);
@@ -112,6 +125,11 @@ test("the Person JSON-LD takes its address from data.js", () => {
 test("the Person JSON-LD speaks the language asked for", () => {
     assert.equal(profile.personJsonLd("en").jobTitle, "Fullstack developer");
     assert.equal(profile.personJsonLd("fr").jobTitle, "Développeur fullstack");
+    const roles = profile.personJsonLd("fr").hasOccupation;
+    assert.equal(roles[0].worksFor.name, "Medaviz");
+    assert.equal(roles[0].startDate, "2026-06");
+    assert.equal("endDate" in roles[0], false, "a current role has no endDate");
+    assert.equal(roles[1].endDate, "2025-07");
     assert.deepEqual(profile.personJsonLd("en").alumniOf.map((s) => s.name), [
         "Université de Bretagne Sud",
         "IUT de Vannes",
@@ -150,15 +168,21 @@ test("the shape check names the missing field and its owner", () => {
         [(d) => delete d.projects[1].stack, "data.js: projects[cinder].stack is missing"],
         [(d) => delete d.projects[0].details.fr, "data.js: projects[diversif].details.fr is missing"],
         [(d) => delete d.projects[1].shots[1].crop.narrow, "data.js: projects[cinder].shots[1].crop.narrow is missing"],
-        [(d) => delete d.experience[1].positions[1].endDate, "data.js: experience[BYSTAMP].positions[1].endDate is missing"],
-        [(d) => (d.experience[1].positions[0].startDate = "2017-7"), 'data.js: experience[BYSTAMP].positions[0].startDate must be a month like "2017-07"'],
+        [(d) => delete d.experience[2].positions[1].endDate, "data.js: experience[BYSTAMP].positions[1].endDate is missing"],
+        [(d) => (d.experience[2].positions[0].startDate = "2017-7"), 'data.js: experience[BYSTAMP].positions[0].startDate must be a month like "2017-07"'],
+        [(d) => (d.experience[0].positions[0].current = "yes"), "data.js: experience[Medaviz].positions[0].current must be true or left out"],
+        [(d) => (d.experience[0].positions[0].endDate = "2026-12"), "data.js: experience[Medaviz].positions[0] is current, so it takes no endDate"],
+        [
+            (d) => (d.experience[2].positions[0] = { ...d.experience[2].positions[0], current: true, endDate: undefined }),
+            "data.js: experience[BYSTAMP].positions[0] is current, so it must be the job's last position",
+        ],
         [(d) => delete d.personal.address.region, "data.js: personal.address.region is missing"],
         [(d) => delete d.skillCategoryLabels.tools, "data.js: skillCategoryLabels.tools is missing"],
         [(d) => delete d.ui.fr.cta_cv, "data.js: ui.fr.cta_cv is missing"],
         [(d) => (d.title = "Developer"), "data.js: title must be { en, fr }"],
         [(d) => (d.projects[0] = null), "data.js: projects[0] is missing"],
-        [(d) => d.experience[1].positions.reverse(), "data.js: experience[BYSTAMP].positions must run oldest first"],
-        [(d) => (d.experience[2].positions[0].endDate = "2014-01"), "data.js: experience[IUT de Vannes].positions[0] ends before it starts"],
+        [(d) => d.experience[2].positions.reverse(), "data.js: experience[BYSTAMP].positions must run oldest first"],
+        [(d) => (d.experience[1].positions[0].endDate = "2025-01"), "data.js: experience[Confidential Startup].positions[0] ends before it starts"],
         [(d) => delete d.knowsAbout, "data.js: knowsAbout is missing"],
         [(d) => delete d.projects[0].palette, "data.js: projects[diversif].palette is missing"],
         [(d) => delete d.projects[1].palette.field, "data.js: projects[cinder].palette.field is missing"],
