@@ -60,13 +60,13 @@
   ],
   "narrative": {
     "northStar": "Bands",
-    "overview": "Each featured product fills a full-width band in its own app's colours with oversized screenshots bleeding off the edge, on a stone ground with ink text, Big Shoulders Display caps for names and Besley for reading, closing on an ink contact block. The same system translates to a two-page A4 CV with full-bleed strips on white.",
+    "overview": "Each featured product fills a full-width band in its own app's colours with oversized screenshots bleeding off the edge, on a stone ground with ink text, Big Shoulders Display caps for names and Besley for reading, closing on an ink contact block. The same system translates to a three-page A4 CV with full-bleed strips on white.",
     "keyCharacteristics": [
       "Full-bleed flat colour bands, mirrored alternately",
       "Big Shoulders Display 900 caps over Besley",
       "2px radius, hairline rules, no cards",
       "One scroll-driven motion",
-      "Two fixed A4 CV pages with an overflow guard"
+      "Three fixed A4 CV pages with an overflow guard"
     ],
     "rules": [
       { "name": "The Own Band Rule", "body": "A product's colours appear only in its band and CV strip; each band re-scopes --ring and ::selection.", "section": "colors" },

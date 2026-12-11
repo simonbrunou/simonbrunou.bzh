@@ -256,7 +256,7 @@ One scroll-driven animation (`styles.css`, `@supports (animation-timeline: view(
 
 1. In `data.js`, add `shots` to the project: each `{ src, width, height, alt: { en, fr }, crop: { wide: W / visibleH, narrow: { ratio, x, y, w } } }` (`narrow` x/y/w are fractions of the image). WebP in `images/` with its `.json` provenance sidecar. Any project with shots becomes a band automatically, on the side its position gives it.
 2. In `data.js`, add the project's `palette`, taken from the app itself: `ground` (band and strip background), `text`, `soft` (year, details, stack), `accent` (name, `--ring`, selection, strip name), `field` (behind the shots) and `shadow` (under the shots, tinted to the ground). Each is `#rrggbb` or `rgba(r, g, b, a)`; the shadow usually needs the alpha. The shape check in `profile.js` requires all six. `app.js` sets them on the band and `pdf-template/app.js` on the CV strip as `--band-<key>`, so the band and the strip need no CSS.
-3. Only a trait no other band has goes in a `.band-<id>` block in `styles.css`, such as Cinder's outline around dark screenshots and its accent main link. Then run `npm run build:pdf` and check the overflow guard still passes: page 1 has little room for another project.
+3. Only a trait no other band has goes in a `.band-<id>` block in `styles.css`, such as Cinder's outline around dark screenshots and its accent main link. Then run `npm run build:pdf` and check the overflow guard still passes: page 1 holds the profile and every project.
 
 ## Do's and Don'ts
 
