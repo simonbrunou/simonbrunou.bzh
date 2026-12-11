@@ -175,7 +175,7 @@ export default {
                         en: [
                             "AI transcription assistant for video teleconsultations: development of a NestJS service that relays the call's audio to a transcription provider and has it draft the report, which the doctor then validates (not yet in production)",
                             "Development and maintenance of the web app in Symfony (PHP) and React: automatic saving of the consultation report, tele-expertise on shared patient lists, teleconsultation shifts, organization themes, a new rich-text editor (Lexical)",
-                            "Security: fixes for access-control flaws in the real-time service (Socket.IO), updates of Node and Go versions with known vulnerabilities",
+                            "Security: fixes for access-control flaws in the real-time service (Socket.IO), updates of vulnerable Node and Go versions",
                             "GDPR: improvements to the anonymization and patient data-export scripts, reminder of the steps in the admin interface",
                             "DevOps (GitLab CI/CD, Docker, Kubernetes): Trivy image scanning and license checks in CI, end-to-end tests on a local k3d cluster",
                             "Observability: fixes for frequent Sentry errors in three front-end applications",
