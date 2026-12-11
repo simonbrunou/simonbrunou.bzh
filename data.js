@@ -175,14 +175,14 @@ export default {
                         en: [
                             "AI assistant that transcribes video consultations and drafts the report (NestJS), not yet released",
                             "Symfony 7 and React 19: report autosave, shared patient lists in tele-expertise",
-                            "Security and GDPR: access-control fixes, anonymisation and patient data-export scripts",
-                            "Tooling and docs: Trivy scans in CI, a k3d end-to-end test bench, handbook, ADRs, AI agent conventions",
+                            "Security and GDPR: access-control fixes, anonymization and patient data-export scripts",
+                            "Tooling and docs: Trivy scans in CI, local end-to-end tests (k3d), handbook, ADRs, AI agent conventions",
                         ],
                         fr: [
                             "Assistant IA qui transcrit la téléconsultation et rédige le compte rendu (NestJS), pas encore livré",
                             "Symfony 7 et React 19\u00a0: sauvegarde auto du compte rendu, patientèle partagée en téléexpertise",
-                            "Sécurité et RGPD\u00a0: correctifs de contrôle d'accès, scripts d'anonymisation et d'export des données",
-                            "Outillage et documentation\u00a0: scan Trivy en CI, banc de test sur k3d, handbook, ADR, règles des agents IA",
+                            "Sécurité et RGPD\u00a0: correctifs de contrôle d'accès, scripts d'anonymisation et d'export des données patients",
+                            "Outillage et doc\u00a0: scan Trivy en CI, tests de bout en bout locaux (k3d), handbook, ADR, règles des agents IA",
                         ],
                     },
                 },
