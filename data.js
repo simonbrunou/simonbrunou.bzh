@@ -174,15 +174,15 @@ export default {
                     description: {
                         en: [
                             "Built an AI assistant that drafts the consultation report from the video call, not yet in production",
-                            "Web features in Symfony and React, including automatic saving of the medical report",
+                            "Automatic saving of the consultation report while the doctor types, in Symfony and React",
                             "Fixed access-control flaws and added Trivy scans of the Docker images to GitLab CI",
                             "Technical documentation (handbook, ADRs) and the team's shared rules for AI coding agents",
                         ],
                         fr: [
-                            "Développement d'un assistant IA qui rédige le compte rendu de téléconsultation, pas encore en production",
-                            "Fonctionnalités web en Symfony et React, dont la sauvegarde automatique du compte rendu médical",
-                            "Correction de failles de contrôle d'accès et scan Trivy des images Docker dans la CI GitLab",
-                            "Documentation technique (handbook, ADR) et règles communes de l'équipe pour les agents IA",
+                            "Développement d'un assistant IA qui rédige le compte rendu depuis l'appel vidéo, pas encore en production",
+                            "Sauvegarde automatique du compte rendu pendant la saisie du médecin, en Symfony et React",
+                            "Correction de failles de contrôle d'accès et ajout du scan Trivy des images Docker à la CI GitLab",
+                            "Documentation technique (handbook, ADR) et règles communes de l'équipe pour les agents de code IA",
                         ],
                     },
                 },
