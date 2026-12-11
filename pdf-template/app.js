@@ -114,13 +114,14 @@ import { recordOutcome } from './render-outcome.js';
     var expMore = clear('resume-experience-more');
     D.experience.forEach(function (e, index) {
         var company = pick(e.company, lang);
+        var years = profile.employerYears(e, lang);
         var box = el('article', 'employer');
         if (e === profile.mainJob) {
-            box.appendChild(strip('strip-main', company, profile.employerYears(e)));
+            box.appendChild(strip('strip-main', company, years));
         } else {
             var head = el('div', 'employer-head');
             head.appendChild(el('h3', 'employer-name', company));
-            head.appendChild(el('span', 'date', profile.employerYears(e)));
+            head.appendChild(el('span', 'date', years));
             box.appendChild(head);
         }
 

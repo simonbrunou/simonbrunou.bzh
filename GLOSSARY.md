@@ -21,7 +21,7 @@ The colours of one Featured project, taken from its app: ground, text, soft text
 _Avoid_: theme, brand colours
 
 **Main job**:
-The job Simon held longest, counted from the start of the first position there to the end of the last. It gets the slate Band on the homepage and the slate strip on the CV.
+The job Simon held longest, counted from the start of the first position there to the end of the last, or to this month for a job he still holds. It gets the slate Band on the homepage and the slate strip on the CV.
 _Avoid_: main employer, current job
 
 **Profile**:
