@@ -62,10 +62,10 @@ function lastPosition(job) {
     return job.positions[job.positions.length - 1];
 }
 
-// Months the job lasted, up to `today` for a job Simon still holds.
-function tenure(job, today) {
+// Months the job lasted, up to `currentMonth` for a job Simon still holds.
+function tenure(job, currentMonth) {
     const last = lastPosition(job);
-    const [start, end] = [job.positions[0].startDate, last.current ? today : last.endDate].map((date) =>
+    const [start, end] = [job.positions[0].startDate, last.current ? currentMonth : last.endDate].map((date) =>
         date.split("-"),
     );
     return (end[0] - start[0]) * 12 + (end[1] - start[1]);
@@ -95,9 +95,10 @@ function period(position, lang) {
 
 // Checks the shape of data and returns the Profile. Throws on the first
 // field a renderer needs and data lacks, naming its owner:
-// "data.js: projects[cinder].stack is missing". `today` ("2026-12") ends a
-// current position when the Main job is worked out; tests pass a fixed one.
-export function createProfile(data, today = thisMonth()) {
+// "data.js: projects[cinder].stack is missing". `currentMonth` ("2026-12")
+// ends a current position when the Main job is worked out; tests pass a
+// fixed one.
+export function createProfile(data, currentMonth = thisMonth()) {
     checkShape(data);
 
     // Bands alternate sides by position among the Featured projects: the
@@ -109,7 +110,7 @@ export function createProfile(data, today = thisMonth()) {
     }
 
     // The Main job: the longest-held one; the first one listed wins a tie.
-    const mainJob = data.experience.reduce((main, job) => (tenure(job, today) > tenure(main, today) ? job : main));
+    const mainJob = data.experience.reduce((main, job) => (tenure(job, currentMonth) > tenure(main, currentMonth) ? job : main));
 
     // "Saint-Nolff, Brittany, France".
     function location(lang) {
@@ -279,7 +280,7 @@ function checkShape(data) {
             } else {
                 // A position Simon still holds: `current: true` and no endDate.
                 if (pos.current !== true) fail(`${p}.current`, "must be true or left out");
-                if (pos.endDate !== undefined) fail(p, "is current, so it takes no endDate");
+                if (pos.endDate !== undefined) fail(`${p}.endDate`, "must be left out on a current position");
                 if (j !== job.positions.length - 1) fail(p, "is current, so it must be the job's last position");
             }
             lines(pos.description, `${p}.description`);

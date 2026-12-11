@@ -46,7 +46,7 @@ test("Bands alternate sides by position: every second one is mirrored", () => {
 });
 
 test("the Main job is the longest-held one", () => {
-    assert.equal(profile.mainJob.company.en, "BYSTAMP");
+    assert.equal(createProfile(data, "2026-12").mainJob.company.en, "BYSTAMP");
 });
 
 test("on a tie for the Main job, the first one listed wins", () => {
@@ -54,7 +54,7 @@ test("on a tie for the Main job, the first one listed wins", () => {
         // BYSTAMP runs from 2017-01 to 2025-02.
         d.experience[1].positions = [{ ...d.experience[1].positions[0], startDate: "2017-01", endDate: "2025-02" }];
     });
-    assert.equal(createProfile(tied).mainJob.company.en, "Confidential Startup");
+    assert.equal(createProfile(tied, "2026-12").mainJob.company.en, "Confidential Startup");
 });
 
 test("a current job counts up to today when the Main job is worked out", () => {
@@ -171,7 +171,7 @@ test("the shape check names the missing field and its owner", () => {
         [(d) => delete d.experience[2].positions[1].endDate, "data.js: experience[BYSTAMP].positions[1].endDate is missing"],
         [(d) => (d.experience[2].positions[0].startDate = "2017-7"), 'data.js: experience[BYSTAMP].positions[0].startDate must be a month like "2017-07"'],
         [(d) => (d.experience[0].positions[0].current = "yes"), "data.js: experience[Medaviz].positions[0].current must be true or left out"],
-        [(d) => (d.experience[0].positions[0].endDate = "2026-12"), "data.js: experience[Medaviz].positions[0] is current, so it takes no endDate"],
+        [(d) => (d.experience[0].positions[0].endDate = "2026-12"), "data.js: experience[Medaviz].positions[0].endDate must be left out on a current position"],
         [
             (d) => (d.experience[2].positions[0] = { ...d.experience[2].positions[0], current: true, endDate: undefined }),
             "data.js: experience[BYSTAMP].positions[0] is current, so it must be the job's last position",

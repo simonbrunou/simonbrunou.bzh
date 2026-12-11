@@ -163,8 +163,8 @@ export default {
         {
             company: { en: "Medaviz", fr: "Medaviz" },
             summary: {
-                en: "Telemedicine platform: video consultations, tele-expertise, scheduling. Features in Symfony and React, an AI transcription assistant, security fixes and CI.",
-                fr: "Plateforme de télémédecine\u00a0: téléconsultation vidéo, téléexpertise, prise de rendez-vous. Fonctionnalités Symfony et React, assistant de transcription par IA, correctifs de sécurité et CI.",
+                en: "Telemedicine platform: video consultations, tele-expertise, scheduling. Features in Symfony and React, an AI transcription assistant not yet released, security and GDPR work, tooling.",
+                fr: "Plateforme de télémédecine\u00a0: téléconsultation vidéo, téléexpertise, prise de rendez-vous. Fonctionnalités Symfony et React, assistant de transcription par IA pas encore livré, sécurité et RGPD, outillage.",
             },
             positions: [
                 {
@@ -174,15 +174,15 @@ export default {
                     description: {
                         en: [
                             "AI assistant that transcribes video consultations and drafts the report (NestJS), not yet released",
-                            "Symfony 7 and React 19 features: report autosave, shared patients in tele-expertise, video shifts",
-                            "Security and GDPR: access control in the Socket.IO service, secrets kept out of audit logs",
-                            "CI and docs: Trivy image scans, end-to-end tests on k3d, handbook pages, ADRs, AI agent conventions",
+                            "Symfony 7 and React 19: report autosave, shared patient lists in tele-expertise",
+                            "Security and GDPR: access-control fixes, anonymisation and patient data-export scripts",
+                            "Tooling and docs: Trivy scans in CI, a k3d end-to-end test bench, handbook, ADRs, AI agent conventions",
                         ],
                         fr: [
                             "Assistant IA qui transcrit la téléconsultation et rédige le compte rendu (NestJS), pas encore livré",
-                            "Fonctionnalités Symfony 7 et React 19\u00a0: sauvegarde auto du compte rendu, téléexpertise, vacations",
-                            "Sécurité et RGPD\u00a0: contrôle d'accès du temps réel (Socket.IO), secrets hors des journaux d'audit",
-                            "CI et documentation\u00a0: scan Trivy, tests de bout en bout sur k3d, handbook, ADR, règles des agents IA",
+                            "Symfony 7 et React 19\u00a0: sauvegarde auto du compte rendu, patientèle partagée en téléexpertise",
+                            "Sécurité et RGPD\u00a0: correctifs de contrôle d'accès, scripts d'anonymisation et d'export des données",
+                            "Outillage et documentation\u00a0: scan Trivy en CI, banc de test sur k3d, handbook, ADR, règles des agents IA",
                         ],
                     },
                 },
