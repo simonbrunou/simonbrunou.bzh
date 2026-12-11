@@ -31,11 +31,11 @@ export default {
     // One paragraph per entry.
     about: {
         en: [
-            "I'm Simon. Since June 2026 I've been a fullstack developer at Medaviz, a French telemedicine platform. Before that, for eight years at BYSTAMP, I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
+            "Since June 2026 I've worked at Medaviz, which makes teleconsultation software for doctors. Before that, for eight years at BYSTAMP, I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
             "This year I shipped three products of my own. I live in Saint-Nolff, near Vannes, and spend the rest of my time cycling, climbing, making coffee and running a homelab.",
         ],
         fr: [
-            "Je suis Simon. Depuis juin 2026, je suis développeur fullstack chez Medaviz, une plateforme française de télémédecine. Avant cela, pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
+            "Depuis juin 2026, je travaille chez Medaviz, qui édite un logiciel de téléconsultation pour les médecins. Avant cela, pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
             "Cette année, j'ai sorti trois produits personnels. J'habite à Saint-Nolff, près de Vannes. Le reste du temps, je fais du vélo, de l'escalade, du café, et je m'occupe de mon homelab.",
         ],
     },
@@ -163,8 +163,8 @@ export default {
         {
             company: { en: "Medaviz", fr: "Medaviz" },
             summary: {
-                en: "Telemedicine platform: video consultations, tele-expertise, scheduling. Features in Symfony and React, an AI transcription assistant not yet released, security and GDPR work, tooling.",
-                fr: "Plateforme de télémédecine\u00a0: téléconsultation vidéo, téléexpertise, prise de rendez-vous. Fonctionnalités Symfony et React, assistant de transcription par IA pas encore livré, sécurité et RGPD, outillage.",
+                en: "Teleconsultation software for doctors and patients. Symfony backend, React front end, NestJS services on Kubernetes.",
+                fr: "Logiciel de téléconsultation pour médecins et patients. Backend Symfony, front React, services NestJS sur Kubernetes.",
             },
             positions: [
                 {
@@ -173,16 +173,16 @@ export default {
                     current: true,
                     description: {
                         en: [
-                            "AI assistant that transcribes video consultations and drafts the report (NestJS), not yet released",
-                            "Symfony 7 and React 19: report autosave, shared patient lists in tele-expertise",
-                            "Security and GDPR: access-control fixes, anonymization and patient data-export scripts",
-                            "Tooling and docs: Trivy scans in CI, local end-to-end tests (k3d), handbook, ADRs, AI agent conventions",
+                            "Built an AI assistant that drafts the consultation report from the video call, not yet in production",
+                            "Web features in Symfony and React, including automatic saving of the medical report",
+                            "Fixed access-control flaws and added Trivy scans of the Docker images to GitLab CI",
+                            "Technical documentation (handbook, ADRs) and the team's shared rules for AI coding agents",
                         ],
                         fr: [
-                            "Assistant IA qui transcrit la téléconsultation et rédige le compte rendu (NestJS), pas encore livré",
-                            "Symfony 7 et React 19\u00a0: sauvegarde auto du compte rendu, patientèle partagée en téléexpertise",
-                            "Sécurité et RGPD\u00a0: correctifs de contrôle d'accès, scripts d'anonymisation et d'export des données patients",
-                            "Outillage et doc\u00a0: scan Trivy en CI, tests de bout en bout locaux (k3d), handbook, ADR, règles des agents IA",
+                            "Développement d'un assistant IA qui rédige le compte rendu de téléconsultation, pas encore en production",
+                            "Fonctionnalités web en Symfony et React, dont la sauvegarde automatique du compte rendu médical",
+                            "Correction de failles de contrôle d'accès et scan Trivy des images Docker dans la CI GitLab",
+                            "Documentation technique (handbook, ADR) et règles communes de l'équipe pour les agents IA",
                         ],
                     },
                 },
