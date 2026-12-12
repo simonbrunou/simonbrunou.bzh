@@ -109,18 +109,18 @@ import { recordOutcome } from './render-outcome.js';
 
     // Expérience
     // The Main job gets the slate strip, as on the homepage.
-    // Page 1 ends with the first employer; the others open page 2.
+    // Every employer goes on page 2.
     var expBox = clear('resume-experience');
-    var expMore = clear('resume-experience-more');
-    D.experience.forEach(function (e, index) {
+    D.experience.forEach(function (e) {
         var company = pick(e.company, lang);
+        var years = profile.employerYears(e, lang);
         var box = el('article', 'employer');
         if (e === profile.mainJob) {
-            box.appendChild(strip('strip-main', company, profile.employerYears(e)));
+            box.appendChild(strip('strip-main', company, years));
         } else {
             var head = el('div', 'employer-head');
             head.appendChild(el('h3', 'employer-name', company));
-            head.appendChild(el('span', 'date', profile.employerYears(e)));
+            head.appendChild(el('span', 'date', years));
             box.appendChild(head);
         }
 
@@ -139,7 +139,7 @@ import { recordOutcome } from './render-outcome.js';
             body.appendChild(posBox);
         });
         box.appendChild(body);
-        (index === 0 ? expBox : expMore).appendChild(box);
+        expBox.appendChild(box);
     });
 
     // Compétences

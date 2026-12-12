@@ -138,7 +138,7 @@ Single colour mode (light, `color-scheme: light`), no theme toggle. Brittany app
 - Big Shoulders Display 900 uppercase for names and headings; Besley for everything read.
 - Near-zero radius (2px on controls), hairline rules, no cards.
 - One motion: scroll-driven screenshot slide on wide screens.
-- The same system translated to a two-page A4 CV on white.
+- The same system translated to a three-page A4 CV on white.
 
 ## Colors
 
@@ -244,7 +244,7 @@ Concrete field; skill groups as running display type in three descending sizes; 
 Ink field, headline, short text, giant display mailto (hover inverts to stone ground), outlined contact links, colophon above a stone 22% rule.
 
 ### CV (pdf-template/)
-- Two fixed A4 pages (`.page` 211mm × 296.9mm, `overflow: hidden`, `@page { size: A4; margin: 0 }`), white paper, ink text, Besley 9.5pt / 1.38, `print-color-adjust: exact`.
+- Three fixed A4 pages (`.page` 211mm × 296.9mm, `overflow: hidden`, `@page { size: A4; margin: 0 }`), white paper, ink text, Besley 9.5pt / 1.38, `print-color-adjust: exact`.
 - Header: 44pt display name, 20mm photo, contact row; 1.5pt ink rule under it. Section `h2` 17pt display caps with a trailing 0.75pt rule.
 - **Strips**: each featured project and the longest job open with a full-bleed strip (negative margins to the page edge) in their homepage colours: `.strip-project` takes the project's palette (ground, text, accent name; Diversif peach/brown with sage-deep name, Cinder cinder/cinder-text with ember name), `.strip-main` slate/slate-text. Strip names 25pt display; dates 11pt 600.
 - **Overflow guard**: after fonts and images load, `pdf-template/render-outcome.js` sets `data-render-error` on `<html>` if any page's `scrollHeight` exceeds its height; the PDF build fails on it. Fix by moving content between pages, never by shrinking type.
@@ -256,7 +256,7 @@ One scroll-driven animation (`styles.css`, `@supports (animation-timeline: view(
 
 1. In `data.js`, add `shots` to the project: each `{ src, width, height, alt: { en, fr }, crop: { wide: W / visibleH, narrow: { ratio, x, y, w } } }` (`narrow` x/y/w are fractions of the image). WebP in `images/` with its `.json` provenance sidecar. Any project with shots becomes a band automatically, on the side its position gives it.
 2. In `data.js`, add the project's `palette`, taken from the app itself: `ground` (band and strip background), `text`, `soft` (year, details, stack), `accent` (name, `--ring`, selection, strip name), `field` (behind the shots) and `shadow` (under the shots, tinted to the ground). Each is `#rrggbb` or `rgba(r, g, b, a)`; the shadow usually needs the alpha. The shape check in `profile.js` requires all six. `app.js` sets them on the band and `pdf-template/app.js` on the CV strip as `--band-<key>`, so the band and the strip need no CSS.
-3. Only a trait no other band has goes in a `.band-<id>` block in `styles.css`, such as Cinder's outline around dark screenshots and its accent main link. Then run `npm run build:pdf` and check the overflow guard still passes: page 1 has little room for another project.
+3. Only a trait no other band has goes in a `.band-<id>` block in `styles.css`, such as Cinder's outline around dark screenshots and its accent main link. Then run `npm run build:pdf` and check the overflow guard still passes: page 1 holds the profile and every project.
 
 ## Do's and Don'ts
 

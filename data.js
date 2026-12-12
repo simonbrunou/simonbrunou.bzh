@@ -31,11 +31,11 @@ export default {
     // One paragraph per entry.
     about: {
         en: [
-            "I'm Simon. For eight years at BYSTAMP I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
+            "Since June 2026 I've worked at Medaviz, which makes teleconsultation software for doctors. Before that, for eight years at BYSTAMP, I worked on every layer of the software around a connected signing stamp: the Android, iOS and Flutter apps, the desktop app, Bluetooth pairing and firmware updates, the Spring Boot backend we later rewrote in Rust, and SDKs in six languages.",
             "This year I shipped three products of my own. I live in Saint-Nolff, near Vannes, and spend the rest of my time cycling, climbing, making coffee and running a homelab.",
         ],
         fr: [
-            "Je suis Simon. Pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
+            "Depuis juin 2026, je travaille chez Medaviz, qui édite un logiciel de téléconsultation pour les médecins. Avant cela, pendant huit ans chez BYSTAMP, j'ai travaillé sur toutes les couches du logiciel d'un tampon de signature connecté\u00a0: les applications Android, iOS et Flutter, l'application desktop, l'appairage Bluetooth et les mises à jour firmware, le backend Spring Boot que nous avons ensuite réécrit en Rust, et des SDK dans six langages.",
             "Cette année, j'ai sorti trois produits personnels. J'habite à Saint-Nolff, près de Vannes. Le reste du temps, je fais du vélo, de l'escalade, du café, et je m'occupe de mon homelab.",
         ],
     },
@@ -157,8 +157,43 @@ export default {
     ],
 
     // Newest first. Each entry is one employer; its positions run oldest
-    // first, so a promotion reads top to bottom.
+    // first, so a promotion reads top to bottom. A position Simon still
+    // holds takes `current: true` and no endDate; it must be the last one.
     experience: [
+        {
+            company: { en: "Medaviz", fr: "Medaviz" },
+            summary: {
+                en: "Teleconsultation software for doctors and patients. Symfony backend, React front end, NestJS services on Kubernetes.",
+                fr: "Logiciel de téléconsultation pour médecins et patients. Backend Symfony, front React, services NestJS sur Kubernetes.",
+            },
+            positions: [
+                {
+                    role: { en: "Fullstack developer", fr: "Développeur fullstack" },
+                    startDate: "2026-06",
+                    current: true,
+                    description: {
+                        en: [
+                            "AI transcription assistant for video teleconsultations: development of a NestJS service that relays the call's audio to a transcription provider and has it draft the report, which the doctor then validates (not yet in production)",
+                            "Development and maintenance of the web app in Symfony (PHP) and React: automatic saving of the consultation report, tele-expertise on shared patient lists, teleconsultation shifts, organization themes, a new rich-text editor (Lexical)",
+                            "Security: fixes for access-control flaws in the real-time service (Socket.IO), updates of vulnerable Node and Go versions",
+                            "GDPR: improvements to the anonymization and patient data-export scripts, reminder of the steps in the admin interface",
+                            "DevOps (GitLab CI/CD, Docker, Kubernetes): Trivy image scanning and license checks in CI, end-to-end tests on a local k3d cluster",
+                            "Observability: fixes for frequent Sentry errors in three front-end applications",
+                            "Technical documentation (Docusaurus handbook, ADRs) and the team's shared rules for AI coding agents",
+                        ],
+                        fr: [
+                            "Assistant de transcription par IA pour la téléconsultation vidéo\u00a0: développement d'un service NestJS qui relaie l'audio de l'appel vers un fournisseur de transcription et fait rédiger le compte rendu, validé ensuite par le médecin (pas encore en production)",
+                            "Développement et maintenance de l'application web en Symfony (PHP) et React\u00a0: sauvegarde automatique du compte rendu, téléexpertise sur la patientèle partagée, vacations de téléconsultation, thèmes par organisation, nouvel éditeur de texte (Lexical)",
+                            "Sécurité\u00a0: correction de failles de contrôle d'accès dans le temps réel (Socket.IO), mise à jour des versions vulnérables de Node et de Go",
+                            "RGPD\u00a0: amélioration des scripts d'anonymisation et d'export des données patients, rappel des étapes dans l'interface d'administration",
+                            "DevOps (GitLab CI/CD, Docker, Kubernetes)\u00a0: scan Trivy des images et vérification des licences dans la CI, tests de bout en bout sur un cluster k3d local",
+                            "Observabilité\u00a0: correction d'erreurs Sentry fréquentes sur trois applications front",
+                            "Documentation technique (handbook Docusaurus, ADR) et règles communes de l'équipe pour les agents de code IA",
+                        ],
+                    },
+                },
+            ],
+        },
         {
             company: {
                 en: "Confidential Startup",
@@ -218,8 +253,7 @@ export default {
                     endDate: "2025-02",
                     description: {
                         en: [
-                            "PDF signing app: Android (Kotlin) and iOS (Swift) mobile apps, then Flutter (Dart), for signing PDF documents via a Bluetooth-connected stamp",
-                            "PDF signing app: desktop applications for Windows, macOS and Linux with React and Electron",
+                            "PDF signing app for a Bluetooth-connected stamp: Android (Kotlin) and iOS (Swift) apps, then Flutter (Dart), and desktop apps for Windows, macOS and Linux with React and Electron",
                             "Connected device management: onboarding flows, Bluetooth pairing, firmware updates (OTA) and stamp configuration on mobile and desktop",
                             "Development and maintenance of backend web-services in Java/Kotlin with Spring Boot, then migration to Rust: account, document and signature management",
                             "Middleware development in Rust and C for low-level communication with the connected stamp",
@@ -231,8 +265,7 @@ export default {
                             "Presentations at IUT de Vannes: career path sharing and student mentoring",
                         ],
                         fr: [
-                            "Application de signature de PDF\u00a0: développement d'applications mobiles Android (Kotlin) et iOS (Swift), puis Flutter (Dart), permettant la signature de documents PDF via un tampon connecté en Bluetooth",
-                            "Application de signature de PDF\u00a0: développement d'applications desktop Windows, macOS et Linux avec React et Electron",
+                            "Application de signature de PDF via un tampon connecté en Bluetooth\u00a0: applications Android (Kotlin) et iOS (Swift), puis Flutter (Dart), et applications desktop Windows, macOS et Linux en React et Electron",
                             "Gestion de l'objet connecté\u00a0: développement des parcours d'onboarding, d'appairage Bluetooth, de mises à jour firmware (OTA) et de configuration du tampon connecté sur mobile et desktop",
                             "Développement et maintenance du backend (web services) en Java/Kotlin avec Spring Boot, puis migration vers Rust\u00a0: gestion des comptes, des documents et des signatures",
                             "Développement de middleware en Rust et C pour la communication de bas niveau avec le tampon connecté",
@@ -242,30 +275,6 @@ export default {
                             "Observabilité\u00a0: intégration de Sentry sur l'ensemble des applications (mobile, desktop, backend, SDK) pour le suivi des erreurs et des performances et le signalement des plantages",
                             "Encadrement d'alternants en tant que maître d'apprentissage",
                             "Interventions à l'IUT de Vannes\u00a0: présentation de parcours et accompagnement d'étudiants",
-                        ],
-                    },
-                },
-            ],
-        },
-        {
-            company: { en: "IUT de Vannes", fr: "IUT de Vannes" },
-            summary: {
-                en: "Android app for the school's open days, with a PHP backend.",
-                fr: "Application Android pour les journées portes ouvertes de l'IUT, avec un backend PHP.",
-            },
-            positions: [
-                {
-                    role: { en: "Intern", fr: "Stage" },
-                    startDate: "2014-03",
-                    endDate: "2014-06",
-                    description: {
-                        en: [
-                            "Maintenance and evolution of a native Android app presenting the IUT for open days and trade fairs",
-                            "PHP backend development",
-                        ],
-                        fr: [
-                            "Maintenance et évolution d'une application Android native de présentation de l'IUT pour les salons et journées portes ouvertes",
-                            "Backend en PHP",
                         ],
                     },
                 },
@@ -282,6 +291,7 @@ export default {
             "Java",
             "JavaScript",
             "TypeScript",
+            "PHP",
             "Python",
             "C",
         ],
@@ -294,11 +304,14 @@ export default {
             "Electron",
             "Angular",
             "Spring Boot",
+            "Symfony",
             "Node.js",
+            "NestJS",
         ],
         tools: [
             "Git",
             "Docker",
+            "Kubernetes",
             "Proxmox",
             "GitLab CI/CD",
             "Terraform",

@@ -249,9 +249,10 @@ production, read `docs/agents/deploy.md`.
   Keep both gates: without the image gate the PDF sometimes ships without the
   photo, without the font gate it ships with system fallback glyphs instead
   of Big Shoulders Display and Besley (the woff2 files load lazily, so
-  DOMContentLoaded is not enough). The CV is two fixed A4 pages: each `.page`
-  has a set height with overflow hidden, and page 1 ends after the first
-  employer. A page that overflows, an uncaught exception, or an image or font
+  DOMContentLoaded is not enough). The CV is three fixed A4 pages: each `.page`
+  has a set height with overflow hidden. Page 1 holds the profile and the
+  projects, page 2 every employer, page 3 the skills, education, languages
+  and interests. A page that overflows, an uncaught exception, or an image or font
   that fails to load sets `data-render-error` with the reason instead, and
   `npm run build:pdf` logs the reason and exits 1. Move content between pages
   rather than shrinking type. `render-outcome.js` stays the first module in

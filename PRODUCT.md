@@ -42,7 +42,7 @@ Two things another fullstack developer could not easily claim together:
 
 ## Evidence on Hand
 
-- `data.js`: experience (BYSTAMP 2017 to 2025, a 2025 startup contract, two internships), education, skills, spoken languages, interests (homelab, coffee, cycling, climbing).
+- `data.js`: experience (Medaviz since June 2026, BYSTAMP 2017 to 2025 with its internship first, a 2025 startup contract), education, skills, spoken languages, interests (homelab, coffee, cycling, climbing).
 - Diversif: live at https://diversif.app (interface in French), source at https://github.com/simonbrunou/diversif.
 - Cinder: public GPLv3 repo at https://github.com/simonbrunou/cinder, v3.0, over 1,100 commits since June 2026. No public demo.
 - Tisanerie: live at https://tisanerie.app.

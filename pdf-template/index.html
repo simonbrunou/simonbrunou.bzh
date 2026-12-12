@@ -2,7 +2,8 @@
 <!--
     Build-time template: rendered to simon-brunou-cv.pdf by
     `npm run build:pdf` (scripts/build-pdf.js). Not served in production.
-    Two fixed A4 pages; strips bleed to the page edges (@page margin 0).
+    Three fixed A4 pages (profile and projects, experience, the rest);
+    strips bleed to the page edges (@page margin 0).
 -->
 <html lang="fr">
     <head>
@@ -34,7 +35,9 @@
                 <h2>Projets</h2>
                 <div id="resume-projects"></div>
             </section>
+        </div>
 
+        <div class="page">
             <section class="section">
                 <h2>Expérience</h2>
                 <div id="resume-experience"></div>
@@ -42,8 +45,6 @@
         </div>
 
         <div class="page">
-            <div id="resume-experience-more"></div>
-
             <section class="section">
                 <h2>Compétences</h2>
                 <div id="resume-skills"></div>
