@@ -164,16 +164,19 @@ export async function loadSiteFiles(root) {
     return new Map(entries);
 }
 
-// The photo app.js puts on the homepage (data.js does not name it), and the
-// stylesheet every page links.
-const HOMEPAGE_PHOTO = "/photo.png";
+// Assets the renderers use directly, outside the Profile.
+const HOMEPAGE_IMAGES = [
+    ["/photo.png", "app.js: the homepage photo"],
+    ["/images/workbench.webp", "app.js: the computer drawing"],
+    ["/images/projects.webp", "styles.css: the project drawings"],
+];
 const STYLESHEET = "/styles.css";
 
 const FONT_FACE_RE = /@font-face\s*\{[^}]*\}/g;
 const CSS_URL_RE = /url\(\s*(["']?)([^"')]+)\1\s*\)/g;
 
 // Each route the homepage asks for and the static asset map must hold,
-// with what names it: the screenshots in data.js, the photo, the
+// with what names it: the screenshots in data.js, the homepage images, the
 // stylesheet and its fonts. A route the map lacks reaches the Visitor as
 // the 404 page.
 function assetReferences(profile, assets, files) {
@@ -184,7 +187,7 @@ function assetReferences(profile, assets, files) {
             refs.push([shot.src, `data.js: ${at}`]);
         });
     }
-    refs.push([HOMEPAGE_PHOTO, "app.js: the homepage photo"]);
+    refs.push(...HOMEPAGE_IMAGES);
     refs.push([STYLESHEET, "index.html and 404.html"]);
     if (Object.hasOwn(assets, STYLESHEET)) {
         const css = files.get(assets[STYLESHEET].file).toString("utf8");

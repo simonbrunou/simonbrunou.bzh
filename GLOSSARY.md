@@ -9,19 +9,18 @@ A recruiter or prospective client who already has Simon's name or CV and is deci
 _Avoid_: user, audience, reader
 
 **Featured project**:
-A product Simon built and shipped himself, shown first on the homepage as the main evidence of his work. In `data.js`, a project with screenshots (`shots`); the others get one line under the Bands.
+A product Simon built and shipped himself with screenshots (`shots`) in `data.js`. Its homepage row opens to show those screenshots. Its CV entry starts with a coloured strip.
 _Avoid_: open source, side project, portfolio item
 
-**Band**:
-A full-width homepage section in one Featured project's own colours, its Band palette, with its screenshots running off the edge. Bands alternate sides by position: every second one is mirrored and runs its screenshots off the left edge. The Main job gets a slate band. The design language is named Bands after it.
-_Avoid_: card, panel, project tile
+**Workbench**:
+The homepage design with the cobalt desktop computer, illustrated project rows and expandable employment history.
 
 **Band palette**:
-The colours of one Featured project, taken from its app: ground, text, soft text, accent, the field behind the screenshots and the screenshot shadow. Written on the project in `data.js`; its Band and its CV strip both use it.
+The background, text and accent colours of a Featured project's CV strip, taken from the app and stored in `data.js`.
 _Avoid_: theme, brand colours
 
 **Main job**:
-The job Simon held longest, counted from the start of the first position there to the end of the last, or to this month for a job he still holds. It gets the slate Band on the homepage and the slate strip on the CV.
+The job Simon held longest, counted from the start of the first position there to the end of the last, or to this month for a job he still holds. It gets the slate strip on the CV.
 _Avoid_: main employer, current job
 
 **Profile**:

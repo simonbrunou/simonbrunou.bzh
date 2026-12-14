@@ -1,6 +1,6 @@
-// Homepage renderer (Bands). Builds the whole page from the Profile
+// Homepage renderer (Workbench). Builds the whole page from the Profile
 // (profile.js) into #page, and rebuilds it when the Visitor switches language.
-// DOM is built with createElement and textContent only, never innerHTML.
+// Profile text is inserted as text nodes.
 import profile, { pick as pickLang, visitorLang } from "./profile.js";
 
 (function () {
@@ -35,10 +35,6 @@ import profile, { pick as pickLang, visitorLang } from "./profile.js";
         return a;
     }
 
-    function hostOf(url) {
-        return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    }
-
     function setLang(next) {
         if (next === lang) return;
         lang = next;
@@ -59,251 +55,226 @@ import profile, { pick as pickLang, visitorLang } from "./profile.js";
         }, 100);
     }
 
-    function renderIntro() {
-        var ui = D.ui[lang];
-        var other = lang === "en" ? "fr" : "en";
-        var sec = el("section", "intro");
-        sec.setAttribute("aria-labelledby", "name");
-        var wrap = el("div", "wrap intro-grid");
-
-        var toggle = el("button", "lang-toggle", ui.switch_to);
-        toggle.type = "button";
-        toggle.setAttribute("lang", other);
-        toggle.addEventListener("click", function () {
-            setLang(other);
-        });
-        wrap.appendChild(toggle);
-
-        var who = el("div", "who");
-        var photo = el("img", "photo");
-        photo.src = "/photo.png";
-        photo.width = 76;
-        photo.height = 76;
-        photo.alt = "";
-        who.appendChild(photo);
-        var h1 = el("h1", "display name", D.personal.name);
-        h1.id = "name";
-        who.appendChild(h1);
-        who.appendChild(el("p", "role", pick(D.title)));
-        who.appendChild(el("p", "loc", profile.location(lang)));
-        wrap.appendChild(who);
-
-        var about = el("div", "about");
-        pick(D.about).forEach(function (para) {
-            about.appendChild(el("p", "lede", para));
-        });
-        var actions = el("p", "actions");
-        actions.appendChild(link("mailto:" + D.personal.email, ui.cta_email, "btn btn-solid"));
-        actions.appendChild(link("/simon-brunou-cv.pdf", ui.cta_cv, "btn btn-line", { download: true }));
-        about.appendChild(actions);
-        wrap.appendChild(about);
-
-        sec.appendChild(wrap);
-        return sec;
+    function icon(name) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("class", "icon " + name);
+        svg.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS(ns, "use");
+        use.setAttribute("href", "#icon-" + name);
+        svg.append(use);
+        return svg;
     }
 
-    function renderShot(shot, eager) {
-        var fig = el("figure", "shot");
-        var crop = el("div", "crop");
-        crop.style.setProperty("--ard", String(shot.crop.wide));
-        crop.style.setProperty("--arm", String(shot.crop.narrow.ratio));
-        crop.style.setProperty("--cx", String(shot.crop.narrow.x));
-        crop.style.setProperty("--cy", String(shot.crop.narrow.y));
-        crop.style.setProperty("--cw", String(shot.crop.narrow.w));
-        crop.style.setProperty("--r", String(shot.height / shot.width));
-        var img = el("img");
+    function section(id, heading) {
+        const block = el("section");
+        block.id = id;
+        const title = el("h2", "", heading);
+        title.id = id + "-title";
+        block.setAttribute("aria-labelledby", title.id);
+        block.append(title);
+        return block;
+    }
+
+    function socials() {
+        const group = el("div", "socials");
+        const { githubUrl, linkedinUrl } = D.personal;
+        for (const [url, name] of [[githubUrl, "GitHub"], [linkedinUrl, "LinkedIn"]]) {
+            const a = link(url, "", "", { me: true });
+            a.prepend(icon(name.toLowerCase()), el("span", "sr-only", name));
+            group.append(a);
+        }
+        return group;
+    }
+
+    function renderHeader() {
+        const ui = D.ui[lang];
+        const header = el("header", "wrap");
+        const home = link("#page", "", "brand");
+        home.append(icon("signature"), el("span", "sr-only", D.personal.name));
+        const nav = el("nav");
+        nav.append(link("#projects", ui.projects), link("#experience", ui.experience_title), link("#about", ui.about));
+
+        const tools = el("div", "tools");
+        const languages = el("div", "language");
+        const current = el("strong", "", lang.toUpperCase());
+        const other = lang === "en" ? "fr" : "en";
+        const toggle = el("button", "lang-toggle", other.toUpperCase());
+        toggle.lang = other;
+        toggle.setAttribute("aria-label", ui.switch_to);
+        toggle.addEventListener("click", () => setLang(other));
+        const slash = el("span", "", "/");
+        slash.setAttribute("aria-hidden", "true");
+        if (lang === "en") languages.append(current, slash, toggle);
+        else languages.append(toggle, slash, current);
+        tools.append(socials(), languages);
+        header.append(home, nav, tools);
+        return header;
+    }
+
+    function cvLink(short) {
+        const ui = D.ui[lang];
+        const cv = link("/simon-brunou-cv.pdf", short ? ui.cv_short : ui.cta_cv, "cv", { download: true });
+        cv.prepend(icon("download"));
+        if (short) cv.title = ui.cta_cv;
+        return cv;
+    }
+
+    function renderIntro() {
+        const ui = D.ui[lang];
+        const intro = el("div", "intro");
+        const copy = el("div");
+        const location = el("span", "place", profile.location(lang));
+        location.prepend(icon("pin"));
+        const name = el("h1", "name", D.personal.name);
+        const dot = el("span", "", ".");
+        dot.setAttribute("aria-hidden", "true");
+        name.append(dot);
+        const role = el("p", "role", pick(D.title));
+        role.append(icon("underline"));
+        const email = link("mailto:" + D.personal.email, ui.cta_email);
+        email.prepend(icon("mail"));
+        const actions = el("div", "actions");
+        actions.append(email, cvLink(true));
+        copy.append(location, name, role, el("p", "lede", ui.intro), actions);
+
+        const drawing = el("img", "computer");
+        drawing.src = "/images/workbench.webp";
+        drawing.alt = "";
+        drawing.width = 1536;
+        drawing.height = 1024;
+        intro.append(copy, drawing);
+        return intro;
+    }
+
+    function renderShot(shot) {
+        const ui = D.ui[lang];
+        const button = el("button", "shot");
+        const img = el("img");
         img.src = shot.src;
+        img.alt = pick(shot.alt);
         img.width = shot.width;
         img.height = shot.height;
-        img.alt = pick(shot.alt);
+        img.loading = "lazy";
         img.decoding = "async";
-        if (!eager) img.loading = "lazy";
-        crop.appendChild(img);
-        fig.appendChild(crop);
-        return fig;
+        button.append(el("span", "sr-only", ui.enlarge + " "), img, icon("zoom"));
+        button.addEventListener("click", () => {
+            const viewer = el("dialog");
+            viewer.setAttribute("aria-label", img.alt);
+            const close = el("button");
+            close.append(el("span", "sr-only", ui.close), icon("close"));
+            const large = img.cloneNode();
+            large.loading = "eager";
+            viewer.append(close, large);
+            viewer.addEventListener("click", () => viewer.close());
+            viewer.addEventListener("close", () => viewer.remove());
+            root.append(viewer);
+            viewer.showModal();
+        });
+        return button;
     }
 
-    function renderBand(p, first) {
-        var ui = D.ui[lang];
-        var sec = el("section", "band band-" + p.id + (profile.isMirrored(p) ? " band-mirrored" : ""));
-        Object.keys(p.palette).forEach(function (key) {
-            sec.style.setProperty("--band-" + key, p.palette[key]);
-        });
-        var headingId = "project-" + p.id;
-        sec.setAttribute("aria-labelledby", headingId);
+    function renderProject(project) {
+        const ui = D.ui[lang];
+        const row = el("details", "project");
+        const summary = el("summary");
+        summary.append(
+            el("span", "drawing " + project.id),
+            el("strong", "title", project.name),
+            el("span", "caption", pick(project.caption)),
+            el("span", "year", project.year),
+            icon("plus"),
+        );
+        const body = el("div", "details");
+        body.append(el("p", "", pick(project.summary)));
+        if (project.details) body.append(el("p", "", pick(project.details)));
+        body.append(el("strong", "stack", project.stack.join(" · ")));
 
-        var text = el("div", "band-text");
-        var head = el("div", "name-row");
-        var h = el("h2", "display pname", p.name);
-        h.id = headingId;
-        head.appendChild(h);
-        head.appendChild(el("span", "year", p.year));
-        text.appendChild(head);
-        text.appendChild(el("p", "summary", pick(p.summary)));
-        text.appendChild(el("p", "details", pick(p.details)));
-        text.appendChild(el("p", "stack", p.stack.join(", ")));
-        var links = el("p", "plinks");
-        if (p.url) {
-            links.appendChild(link(p.url, ui.visit + " " + hostOf(p.url), "plink plink-main"));
-            links.appendChild(link(p.repoUrl, ui.source, "plink"));
-        } else {
-            links.appendChild(link(p.repoUrl, ui.source + " " + hostOf(p.repoUrl), "plink plink-main"));
+        const links = el("div", "links");
+        if (project.url) {
+            const visit = link(project.url, ui.visit + " " + project.name);
+            visit.append(icon("external"));
+            links.append(visit);
         }
-        text.appendChild(links);
-        sec.appendChild(text);
+        const source = link(project.repoUrl, ui.source);
+        source.prepend(icon("github"));
+        links.append(source);
+        body.append(links);
 
-        var shots = el("div", "band-shots");
-        p.shots.forEach(function (shot, i) {
-            shots.appendChild(renderShot(shot, first && i === 0));
-        });
-        sec.appendChild(shots);
-        return sec;
+        if (profile.isFeatured(project)) {
+            const shots = el("div", "shots");
+            shots.append(...project.shots.map(renderShot));
+            body.append(shots);
+        }
+        row.append(summary, body);
+        return row;
     }
 
-    function renderMore(projects) {
-        var sec = el("section", "more");
-        sec.setAttribute("aria-labelledby", "more-title");
-        var wrap = el("div", "wrap more-row");
-        var h = el("h2", "display more-title", D.ui[lang].more_title);
-        h.id = "more-title";
-        wrap.appendChild(h);
-        projects.forEach(function (p) {
-            var line = el("p", "more-line");
-            line.appendChild(link(p.url || p.repoUrl, p.name, "more-name"));
-            line.appendChild(document.createTextNode(". " + pick(p.summary)));
-            wrap.appendChild(line);
-        });
-        sec.appendChild(wrap);
-        return sec;
+    function renderProjects() {
+        const projects = section("projects", D.ui[lang].projects_title);
+        projects.querySelector("h2").append(icon("flourish"));
+        projects.append(...D.projects.map(renderProject));
+        return projects;
     }
 
-    function renderJob(job, isMain) {
-        var ui = D.ui[lang];
-        var art = el("article", "job" + (isMain ? " job-main" : ""));
-        var grid = el("div", "wrap job-grid");
+    function renderJob(job) {
+        const row = el("details");
+        const summary = el("summary");
+        const company = el("span", "job");
+        company.append(el("strong", "", pick(job.company)), pick(job.summary));
+        summary.append(el("span", "years", profile.employerYears(job, lang)), company, icon("plus"));
 
-        var head = el("div", "job-head");
-        head.appendChild(el("h3", "display job-co", pick(job.company)));
-        if (isMain) head.appendChild(el("span", "year", profile.employerYears(job, lang)));
-        grid.appendChild(head);
-
-        var meta = el("ul", "job-meta");
-        job.positions.forEach(function (pos) {
-            var li = el("li", "job-pos");
-            li.appendChild(el("span", "job-role", pick(pos.role)));
-            li.appendChild(el("span", "job-period", profile.period(pos, lang)));
-            meta.appendChild(li);
-        });
-        grid.appendChild(meta);
-
-        var body = el("div", "job-body");
-        body.appendChild(el("p", "job-sum", pick(job.summary)));
-        var det = el("details", "job-more");
-        det.appendChild(el("summary", "", ui.detail_label));
-        var grouped = job.positions.length > 1;
-        job.positions.forEach(function (pos) {
-            if (grouped) det.appendChild(el("p", "job-more-role", pick(pos.role) + ", " + profile.period(pos, lang)));
-            var ul = el("ul");
-            pick(pos.description).forEach(function (b) {
-                ul.appendChild(el("li", "", b));
-            });
-            det.appendChild(ul);
-        });
-        body.appendChild(det);
-        grid.appendChild(body);
-
-        art.appendChild(grid);
-        return art;
+        const body = el("div", "details");
+        for (const pos of job.positions) {
+            const list = el("ul");
+            for (const line of pick(pos.description)) list.append(el("li", "", line));
+            body.append(el("h3", "", pick(pos.role) + " · " + profile.period(pos, lang)), list);
+        }
+        row.append(summary, body);
+        return row;
     }
 
-    function renderExperience() {
-        var sec = el("section", "experience");
-        sec.setAttribute("aria-labelledby", "experience-title");
-        var head = el("div", "wrap");
-        var h = el("h2", "display section-title", D.ui[lang].experience_title);
-        h.id = "experience-title";
-        head.appendChild(h);
-        sec.appendChild(head);
+    function renderAbout() {
+        const ui = D.ui[lang];
+        const about = section("about", ui.about);
+        const bio = el("div", "bio");
+        const photo = el("img");
+        photo.src = "/photo.png";
+        photo.alt = "";
+        photo.width = 76;
+        photo.height = 76;
+        const text = el("div");
+        for (const para of pick(D.about)) text.append(el("p", "", para));
+        bio.append(photo, text);
 
-        // The Main job gets its own slate band.
-        D.experience.forEach(function (job) {
-            sec.appendChild(renderJob(job, job === profile.mainJob));
-        });
-        return sec;
-    }
-
-    function renderFacts() {
-        var ui = D.ui[lang];
-        var sec = el("section", "facts");
-        sec.setAttribute("aria-labelledby", "facts-title");
-        var wrap = el("div", "wrap");
-        var h = el("h2", "display section-title", ui.facts_title);
-        h.id = "facts-title";
-        wrap.appendChild(h);
-
-        profile.skillGroups.forEach(function (group) {
-            var block = el("div", "skill skill-" + group.key);
-            block.appendChild(el("h3", "fact-label", pick(group.label)));
-            block.appendChild(el("p", "display skill-run", group.skills.join(", ")));
-            wrap.appendChild(block);
-        });
-
-        var two = el("div", "facts-two");
-
-        var edu = el("div", "facts-col");
-        edu.appendChild(el("h3", "fact-label", ui.education_label));
-        var eul = el("ul", "fact-list");
-        D.education.forEach(function (e) {
-            var li = el("li", "fact fact-edu");
-            li.appendChild(el("span", "display fact-degree", pick(e.degree)));
-            li.appendChild(el("span", "fact-school", e.school + ", " + e.startYear + "\u2013" + e.endYear));
-            eul.appendChild(li);
-        });
-        edu.appendChild(eul);
-        two.appendChild(edu);
-
-        var spoken = el("div", "facts-col");
-        spoken.appendChild(el("h3", "fact-label", ui.spoken_label));
-        var sul = el("ul", "fact-list");
-        D.languages.forEach(function (l) {
-            var li = el("li", "fact fact-spoken");
-            li.appendChild(el("span", "display fact-lang", pick(l.name)));
-            li.appendChild(el("span", "fact-level", pick(l.level)));
-            sul.appendChild(li);
-        });
-        spoken.appendChild(sul);
-        two.appendChild(spoken);
-
-        wrap.appendChild(two);
-        sec.appendChild(wrap);
-        return sec;
+        const facts = el("details");
+        const summary = el("summary", "", ui.facts_title);
+        summary.append(icon("plus"));
+        const body = el("div", "details");
+        for (const group of profile.skillGroups) {
+            body.append(el("h3", "", pick(group.label)), el("p", "", group.skills.join(", ")));
+        }
+        body.append(el("h3", "", ui.education_label));
+        const schools = el("ul");
+        for (const ed of D.education) {
+            schools.append(el("li", "", `${pick(ed.degree)}, ${ed.school} (${ed.startYear}–${ed.endYear})`));
+        }
+        const spoken = D.languages.map(l => `${pick(l.name)} (${pick(l.level)})`);
+        body.append(schools, el("h3", "", ui.spoken_label), el("p", "", spoken.join(", ")));
+        facts.append(summary, body);
+        about.append(bio, facts);
+        return about;
     }
 
     function renderContact() {
-        var ui = D.ui[lang];
-        var P = D.personal;
-        var foot = el("footer", "contact");
-        foot.setAttribute("aria-labelledby", "contact-title");
-        var wrap = el("div", "wrap");
-        var h = el("h2", "display section-title", ui.contact_title);
-        h.id = "contact-title";
-        wrap.appendChild(h);
-        wrap.appendChild(el("p", "contact-text", ui.contact_text));
-        wrap.appendChild(link("mailto:" + P.email, P.email, "contact-mail"));
-
-        var ul = el("ul", "contact-links");
-        [
-            link(P.githubUrl, P.githubDisplay, "contact-link", { me: true }),
-            link(P.linkedinUrl, P.linkedinDisplay, "contact-link", { me: true }),
-            link("/simon-brunou-cv.pdf", ui.cta_cv, "contact-link", { download: true }),
-        ].forEach(function (a) {
-            var li = el("li");
-            li.appendChild(a);
-            ul.appendChild(li);
-        });
-        wrap.appendChild(ul);
-        wrap.appendChild(el("p", "colophon", ui.footer));
-        foot.appendChild(wrap);
+        const ui = D.ui[lang];
+        const foot = el("footer", "wrap");
+        foot.setAttribute("aria-label", ui.contact_title);
+        const mail = link("mailto:" + D.personal.email, D.personal.email, "contact-mail");
+        mail.append(icon("external"));
+        const links = el("div", "links");
+        links.append(cvLink(false), socials());
+        foot.append(el("p", "", ui.contact_text), mail, links, el("small", "", ui.footer));
         return foot;
     }
 
@@ -323,22 +294,14 @@ import profile, { pick as pickLang, visitorLang } from "./profile.js";
         document.title = D.ui[lang].page_title;
         renderJsonLd();
 
-        var main = el("main");
-        main.appendChild(renderIntro());
-        var banded = D.projects.filter(profile.isFeatured);
-        var rest = D.projects.filter(function (p) {
-            return !profile.isFeatured(p);
-        });
-        banded.forEach(function (p, i) {
-            main.appendChild(renderBand(p, i === 0));
-        });
-        if (rest.length) main.appendChild(renderMore(rest));
-        main.appendChild(renderExperience());
-        main.appendChild(renderFacts());
-
-        root.textContent = "";
-        root.appendChild(main);
-        root.appendChild(renderContact());
+        const main = el("main", "wrap");
+        main.id = "content";
+        main.tabIndex = -1;
+        const experience = section("experience", D.ui[lang].experience_title);
+        experience.append(...D.experience.map(renderJob));
+        main.append(renderIntro(), renderProjects(), experience, renderAbout());
+        const skip = link("#content", D.ui[lang].skip_link, "skip");
+        root.replaceChildren(skip, renderHeader(), main, renderContact());
     }
 
     render();

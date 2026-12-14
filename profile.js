@@ -8,9 +8,8 @@ import content from "./data.js";
 
 const LANGS = ["en", "fr"];
 
-// The colours of a Band palette (GLOSSARY.md). The renderers set each one
-// as --band-<key> on the Band and on the CV strip.
-const PALETTE = ["ground", "text", "soft", "accent", "field", "shadow"];
+// Colours used by the CV's Featured project strips.
+const PALETTE = ["ground", "text", "accent"];
 
 const MONTHS = {
     en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -101,14 +100,6 @@ function period(position, lang) {
 export function createProfile(data, currentMonth = thisMonth()) {
     checkShape(data);
 
-    // Bands alternate sides by position among the Featured projects: the
-    // first runs its screenshots off the right edge, the second is mirrored
-    // and runs them off the left, and so on.
-    const featured = data.projects.filter(isFeatured);
-    function isMirrored(project) {
-        return featured.findIndex((p) => p.id === project.id) % 2 === 1;
-    }
-
     // The Main job: the longest-held one; the first one listed wins a tie.
     const mainJob = data.experience.reduce((main, job) => (tenure(job, currentMonth) > tenure(main, currentMonth) ? job : main));
 
@@ -185,7 +176,6 @@ export function createProfile(data, currentMonth = thisMonth()) {
     return {
         data,
         isFeatured,
-        isMirrored,
         mainJob,
         employerYears,
         period,
@@ -244,6 +234,7 @@ function checkShape(data) {
         ["id", "name", "repoUrl"].forEach((key) => str(p[key], `${at}.${key}`));
         if (p.url !== undefined) str(p.url, `${at}.url`);
         year(p.year, `${at}.year`);
+        text(p.caption, `${at}.caption`);
         text(p.summary, `${at}.summary`);
         strings(p.stack, `${at}.stack`);
         if (p.shots === undefined) return;
@@ -260,9 +251,6 @@ function checkShape(data) {
             num(shot.width, `${s}.width`);
             num(shot.height, `${s}.height`);
             text(shot.alt, `${s}.alt`);
-            num(object(shot.crop, `${s}.crop`).wide, `${s}.crop.wide`);
-            const narrow = object(shot.crop.narrow, `${s}.crop.narrow`);
-            ["ratio", "x", "y", "w"].forEach((key) => num(narrow[key], `${s}.crop.narrow.${key}`));
         });
     });
 
