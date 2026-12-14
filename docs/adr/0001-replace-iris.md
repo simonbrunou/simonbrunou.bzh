@@ -1,6 +1,6 @@
 # Replace Iris with a recruiter-first, product-led design
 
-[ADR 0003](0003-workbench-homepage.md) supersedes the Bands layout on the homepage.
+[ADR 0003](0003-workbench-homepage.md) supersedes the Bands layout on the homepage and the single colour mode on the homepage and 404.
 
 Iris, the purple-to-pink design approved in May 2026 (`docs/superpowers/specs/2026-05-16-engineering-elegant-redesign-design.md`), reads as AI-generated: its palette, gradient text, gradient washes, glow shadows, Inter body text, uppercase mono section labels and card grids are the defaults AI site generators produce. We replace it on all three surfaces (homepage, 404 page, CV) with a design built for the Visitor, a recruiter or client skimming for about 30 seconds. The featured projects (Diversif and Cinder) lead the homepage, followed by experience, a compact facts block and contact. Each surface commits to one colour mode with no theme toggle, Brittany appears as text only, and the Iris patterns above are banned.
 

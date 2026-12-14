@@ -9,6 +9,8 @@
     --ground: #faf9f4;
     --ink: #171922;
     --accent: #143fe1;
+    --lede: #393c44;
+    --secondary: #494b54;
     --rule: #cecec7;
 }
 
@@ -147,7 +149,7 @@ h1 span { color: var(--accent) }
     letter-spacing: -.017em;
     margin: 36px 0 32px;
     line-height: 1.6;
-    color: #393c44;
+    color: var(--lede);
     text-wrap: pretty;
 }
 .computer { width: 104%; height: auto; margin-left: -1%; mix-blend-mode: multiply }
@@ -194,7 +196,7 @@ h2 .flourish { width: 68px; height: auto; aspect-ratio: 80/46; color: var(--acce
 .drawing { width: 94px; transition: transform .3s }
 summary:hover .drawing { transform: rotate(-6deg) }
 .title { font-size: clamp(25px, 2.25vw, 34px); font-weight: 640; letter-spacing: -.045em }
-.year, .caption { color: #494b54; font-weight: 450; letter-spacing: -.01em }
+.year, .caption { color: var(--secondary); font-weight: 450; letter-spacing: -.01em }
 .year { font-size: 15px; font-variant-numeric: tabular-nums }
 #projects .plus { width: 42px; height: 42px; border: 1px solid var(--rule); border-radius: 50%; padding: 9px }
 #projects summary:hover .plus { border-color: currentColor }
@@ -216,7 +218,8 @@ summary:hover .drawing { transform: rotate(-6deg) }
 dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 95dvh }
 dialog::backdrop { background: #080915cf }
 dialog img { display: block; width: auto; height: auto; max-width: 96vw; max-height: 94dvh }
-dialog button { cursor: zoom-out; z-index: 1 }
+dialog button { cursor: zoom-out; z-index: 1; --accent: #143fe1 }
+dialog button:focus-visible { outline-offset: -4px }
 .pan { max-width: 96vw; max-height: 94dvh; overflow: auto; overscroll-behavior: contain }
 .pan:focus-visible { outline-offset: -3px }
 @media (max-width: 1024px) {
@@ -234,8 +237,23 @@ footer .contact-mail {
     font-size: clamp(20px, 3vw, 42px);
     overflow-wrap: anywhere;
 }
-footer small { color: #494b54 }
+footer small { color: var(--secondary) }
 footer .links { justify-content: space-between }
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --ground: #14161d;
+        --ink: #f5f4ed;
+        --accent: #8caaff;
+        --lede: #d3d5df;
+        --secondary: #b7bbc9;
+        --rule: #41444f;
+    }
+    /* Turn the drawings' white paper black so screen blends it into the page. */
+    .computer, .drawing {
+        mix-blend-mode: screen;
+        filter: contrast(1.09) invert(1) hue-rotate(180deg);
+    }
+}
 @media (max-width: 1100px) {
     .wrap { width: 90% }
     #projects summary { grid-template-columns: 90px 1fr 2.3fr auto auto }
@@ -406,6 +424,17 @@ footer .links { justify-content: space-between }
 @media (max-width: 900px) {
     .nf-contact { padding: 72px 0 88px }
     .not-found .btn { padding-inline: 16px; justify-content: center; font-size: 1rem }
+}
+@media screen and (prefers-color-scheme: dark) {
+    .not-found {
+        --stone: #16181b;
+        --ink: #e6e7e3;
+        --ink-hover: #c6c8c3;
+    }
+    .not-found .contact {
+        --stone: #e6e7e3;
+        --ink: #0e1013;
+    }
 }
 @media (forced-colors: active) {
     .actions a, .not-found .btn { border-color: ButtonText }

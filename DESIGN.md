@@ -62,8 +62,12 @@ location, role and contact options before they start exploring.
   positions, oldest first. Place the photo beside the longer biography.
   Group skills, education and languages in the last disclosure.
 - Use brief feedback on hover and disclosure. Disable transitions when
-  reduced motion is requested. Keep the light background, visible focus,
-  both languages and the restrictions on Iris patterns in ADR 0001.
+  reduced motion is requested. Keep visible focus, both languages and the
+  restrictions on Iris patterns in ADR 0001.
+- Follow the system colour preference. In dark mode use charcoal
+  (`#14161d`), warm white (`#f5f4ed`) and blue (`#8caaff`). Blend the
+  light strokes of the drawings into the dark page with `screen`. Keep
+  the photo and app screenshots in their original colours.
 
 ## Adding work
 
@@ -77,9 +81,10 @@ A new row can start without a drawing.
 
 ## CV and 404
 
-These retain Big Shoulders Display and Besley. The 404 keeps its stone
-background and ink footer. On the French CV, each Featured project has a
-strip in its own colours and the Main job has the slate strip. Keep the
+These retain Big Shoulders Display and Besley. The 404 uses stone in light
+mode and ink in dark mode, with a dark footer in both. Each Featured
+project has a strip in its own colours on the French CV. The Main job
+has the slate strip. Keep the
 three A4 pages in order (profile and projects, experience, then skills,
 education, languages and interests). Move content between pages if the
 render check reports overflow. Keep the type sizes.

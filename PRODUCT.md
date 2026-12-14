@@ -38,7 +38,7 @@ Two things another fullstack developer could not easily claim together:
 - Voice: first person, short plain sentences, facts instead of self-praise ("committed", "motivated" and "passionate" are out), no exclamation marks, no em dashes. French is written as French, not translated line by line.
 - Brittany appears as text only (place names), never as symbols or imagery.
 - The Iris patterns listed in `docs/adr/0001-replace-iris.md` are banned.
-- No theme toggle: each surface commits to one colour mode.
+- The homepage and 404 follow the Visitor's system colour preference. The French CV keeps its print palette.
 
 ## Evidence on Hand
 
