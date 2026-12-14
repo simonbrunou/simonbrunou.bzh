@@ -61,10 +61,10 @@ const STATIC_HEADERS = {
     "/images/workbench.webp": ["image/webp", "public, max-age=86400"],
     "/images/projects.webp": ["image/webp", "public, max-age=86400"],
     "/fonts/dm-sans-latin.woff2": ["font/woff2", "public, max-age=2592000"],
-    "/images/diversif-home.webp": ["image/webp", "public, max-age=86400"],
-    "/images/diversif-allergens.webp": ["image/webp", "public, max-age=86400"],
-    "/images/cinder-library.webp": ["image/webp", "public, max-age=86400"],
-    "/images/cinder-dashboard.webp": ["image/webp", "public, max-age=86400"],
+    "/images/diversif-home-2026-12.webp": ["image/webp", "public, max-age=86400"],
+    "/images/diversif-allergens-2026-12.webp": ["image/webp", "public, max-age=86400"],
+    "/images/cinder-library-2026-12.webp": ["image/webp", "public, max-age=86400"],
+    "/images/cinder-dashboard-2026-12.webp": ["image/webp", "public, max-age=86400"],
     "/fonts/big-shoulders-display-latin.woff2": [
         "font/woff2",
         "public, max-age=2592000",
@@ -207,7 +207,7 @@ test("static routes keep today's Content-Type and Cache-Control", async () => {
 
 test("sidecars and licences next to the assets are not served", async () => {
     for (const rel of [
-        "images/diversif-home.webp.json",
+        "images/diversif-home-2026-12.webp.json",
         "fonts/OFL-besley.txt",
     ]) {
         assert.ok(existsSync(path.join(root, rel)), `${rel} is not on disk`);
