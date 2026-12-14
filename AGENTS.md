@@ -58,14 +58,12 @@ gives the Profile of `data.js`, with the raw content on `profile.data`.
 `createProfile(data)` builds one from any object; tests use it on edited
 copies (`test/profile.test.js`). No `vm` or adapter is involved.
 
-**Design — Bands** (`docs/adr/0001-replace-iris.md`, `DESIGN.md`). Each
-project with `shots` in `data.js` gets a full-width band in its own app's
-colours; projects without shots get one line under the bands. Those colours
-are the project's `palette` in `data.js`, which the band and its CV strip
-share, so a new banded project needs no CSS. Bands alternate sides by
-position (`isMirrored` in `profile.js`). The Main job gets the slate band.
-Fonts (Big Shoulders Display, Besley) are self-hosted under
-`fonts/`; screenshots live in `images/` as WebP.
+**Design — Workbench** (`docs/adr/0003-workbench-homepage.md`, `DESIGN.md`).
+The homepage uses DM Sans and a cobalt computer illustration. Projects
+are expandable rows with bilingual captions. Featured projects also have
+screenshots and a three-colour palette for their CV strips. The Main job
+gets the slate strip on the CV. The CV and 404 retain Big Shoulders Display
+and Besley. Fonts are self-hosted under `fonts/`, WebP files under `images/`.
 
 **Two rendering targets, one Profile.**
 
@@ -134,8 +132,8 @@ assertions, so run `npm test` after touching `site.js`. Key concerns:
   provenance sidecars and
   `OFL-*.txt` licences next to the assets are not served. No request reaches
   the filesystem, so there is no directory traversal. Boot fails, naming the
-  file, when a `shots[].src` in `data.js`, the homepage photo, `/styles.css`
-  or a font in its `@font-face` rules has no route. The CSP allows only
+  file, when a `shots[].src` in `data.js`, the homepage photo or drawings,
+  `/styles.css` or a font in its `@font-face` rules has no route. The CSP allows only
   `'self'` for styles and fonts, so no third-party font CDN and no inline
   styles.
 - **`HTML_PAGES`** in `site.js` maps each page route to its HTML file; every
@@ -260,15 +258,13 @@ production, read `docs/agents/deploy.md`.
   it is imported, and a listener added later would miss it.
 - **Homepage pixel diffs need the same image and font gates.** Two full-page
   Puppeteer captures of the same code at 390x844 differed by 30k to 100k
-  pixels (found during #104): `renderShot` in `app.js` gives every Band
-  screenshot `decoding="async"` and all but the first band's first one
-  `loading="lazy"`, so a shot can be loaded but not yet painted when the
-  capture runs. Before `page.screenshot({ fullPage: true })`, set lazy images
+  pixels (found during #104). Project screenshots use `loading="lazy"` and
+  `decoding="async"`. Open the relevant disclosures to capture their content.
+  Before `page.screenshot({ fullPage: true })`, set lazy images
   to eager, wait for `document.fonts.ready` and every `img.complete`, then
   `await Promise.all([...document.images].map((i) => i.decode().catch(() => {})))`
   and two `requestAnimationFrame`s. Capture with `deviceScaleFactor: 1` and
-  `prefers-reduced-motion: reduce` emulated, which stops the Band shots'
-  scroll-driven animation (above 900px) and every transition. Capture the
+  `prefers-reduced-motion: reduce` emulated to suppress transitions. Capture the
   base and the change twice each, and trust a non-zero diff only when both
   runs of each match.
 - **The dev server caches every file at boot.** Restart `npm run dev` after

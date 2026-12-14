@@ -226,7 +226,7 @@ h2::after {
     color: var(--band-accent);
 }
 
-/* The longest-held job (BYSTAMP), as on the homepage's slate band. */
+/* The Main job gets a slate strip. */
 .strip-main {
     background: var(--slate);
     color: var(--slate-text);

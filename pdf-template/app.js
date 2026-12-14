@@ -84,7 +84,7 @@ import { recordOutcome } from './render-outcome.js';
         }
 
         var box = el('article', 'project');
-        // The project's Band palette, as on the homepage.
+        // The project's colours come from data.js.
         var head = strip('strip-project', p.name, p.year);
         Object.keys(p.palette).forEach(function (key) {
             head.style.setProperty('--band-' + key, p.palette[key]);
@@ -108,7 +108,7 @@ import { recordOutcome } from './render-outcome.js';
     });
 
     // Expérience
-    // The Main job gets the slate strip, as on the homepage.
+    // The Main job gets the slate strip.
     // Every employer goes on page 2.
     var expBox = clear('resume-experience');
     D.experience.forEach(function (e) {

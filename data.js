@@ -40,10 +40,8 @@ export default {
         ],
     },
 
-    // Products Simon built and shipped himself, newest first. A project with
-    // screenshots gets a full-width band on the homepage, in its palette and
-    // on the other side from the band above it; the others get one line
-    // under the bands.
+    // Products Simon built and shipped himself, newest first.
+    // The homepage shows the caption before the Visitor opens the row.
     projects: [
         {
             id: "diversif",
@@ -51,6 +49,10 @@ export default {
             year: "2026",
             url: "https://diversif.app",
             repoUrl: "https://github.com/simonbrunou/diversif",
+            caption: {
+                en: "A shared food diary for parents introducing solids.",
+                fr: "Un carnet de diversification à partager entre parents.",
+            },
             summary: {
                 en: "A weaning notebook for parents. Log each new food, follow the 12 priority allergens, and share the notebook with your co-parent.",
                 fr: "Un carnet de diversification alimentaire pour les parents. On note chaque nouvel aliment, on suit les 12 allergènes prioritaires et on partage le carnet avec l'autre parent.",
@@ -60,40 +62,30 @@ export default {
                 fr: "SvelteKit et Postgres. Authentification maison avec passkeys, file d'attente hors ligne pour ne rien perdre sans réseau, contenu sourcé (HCSP, LEAP, EAT). Ni publicité ni mesure d'audience. Auto-hébergé en une seule image Docker.",
             },
             stack: ["SvelteKit", "TypeScript", "Postgres", "Drizzle", "Docker"],
-            // The Band palette, taken from the app itself. The homepage Band
-            // and the CV strip both use it.
+            // Colours for the project strip on the CV.
             palette: {
-                ground: "#ffdbbd", // Band and strip background
-                text: "#4a2108", // running text
-                soft: "#692d07", // year, details, stack
-                accent: "#2f4a33", // name, focus ring, selection
-                field: "#6b8e6b", // flat field behind the screenshots
-                shadow: "rgba(38, 24, 10, 0.5)", // under the screenshots
+                ground: "#ffdbbd",
+                text: "#4a2108",
+                accent: "#2f4a33",
             },
-            // crop.wide: aspect ratio of the visible window on wide screens
-            // (the image is cut at the bottom). crop.narrow: the window shown
-            // on narrow screens, as an aspect ratio plus its left, top and
-            // width as fractions of the image.
             shots: [
                 {
-                    src: "/images/diversif-home.webp",
-                    width: 1440,
-                    height: 900,
+                    src: "/images/diversif-home-2026-12.webp",
+                    width: 1920,
+                    height: 1253,
                     alt: {
-                        en: "Diversif home page: \"Diversifier en confiance, à votre rythme\" with a create-account button",
-                        fr: "Page d'accueil de Diversif\u00a0: «\u00a0Diversifier en confiance, à votre rythme\u00a0» et le bouton de création de compte",
+                        en: "Diversif home page with sign-up and sign-in buttons above the food diary, allergens, co-parent and guide features",
+                        fr: "Accueil de Diversif avec les boutons d’inscription et de connexion, le carnet d’aliments, les allergènes, le partage et le guide",
                     },
-                    crop: { wide: 1440 / 790, narrow: { ratio: 792 / 500, x: 0.2, y: 0.07, w: 0.55 } },
                 },
                 {
-                    src: "/images/diversif-allergens.webp",
-                    width: 1440,
-                    height: 900,
+                    src: "/images/diversif-allergens-2026-12.webp",
+                    width: 1920,
+                    height: 1179,
                     alt: {
-                        en: "Diversif allergens page listing the 12 tracked allergens with the age to introduce each",
-                        fr: "Page des allergènes de Diversif\u00a0: les 12 allergènes suivis et l'âge d'introduction de chacun",
+                        en: "Guide to the 12 allergens tracked by Diversif, with a research summary and guidance on when to introduce them",
+                        fr: "Guide des 12 allergènes suivis par Diversif avec un résumé des études et des repères pour leur introduction",
                     },
-                    crop: { wide: 1440 / 900, narrow: { ratio: 864 / 520, x: 0.2, y: 0.07, w: 0.6 } },
                 },
             ],
         },
@@ -102,6 +94,10 @@ export default {
             name: "Cinder",
             year: "2026",
             repoUrl: "https://github.com/simonbrunou/cinder",
+            caption: {
+                en: "A request desk for my household’s media library.",
+                fr: "Un guichet de demandes pour la médiathèque de la maison.",
+            },
             summary: {
                 en: "A request desk for a household's media library. Someone asks for a film, a series or a book, an admin approves, and it shows up in Jellyfin or Plex. It runs my own household's library.",
                 fr: "Un guichet de demandes pour la médiathèque d'un foyer. Quelqu'un demande un film, une série ou un livre, l'admin valide, et le titre arrive dans Jellyfin ou Plex. C'est lui qui gère la médiathèque de la maison.",
@@ -114,31 +110,26 @@ export default {
             palette: {
                 ground: "#0b0c10",
                 text: "#ece8e3",
-                soft: "#b9b6b2",
                 accent: "#f38042",
-                field: "#f38042",
-                shadow: "rgba(30, 10, 0, 0.7)",
             },
             shots: [
                 {
-                    src: "/images/cinder-library.webp",
+                    src: "/images/cinder-library-2026-12.webp",
                     width: 1920,
-                    height: 1200,
+                    height: 1563,
                     alt: {
-                        en: "Cinder library page on the series tab: posters of the monitored shows, a title filter and a sort menu",
-                        fr: "Page bibliothèque de Cinder, onglet séries\u00a0: affiches des séries suivies, filtre par titre et tri",
+                        en: "Cinder’s Series tab with a title filter, a sort menu and two rows of posters for monitored shows in a sample library",
+                        fr: "Onglet Séries de Cinder avec filtre par titre, menu de tri et deux rangées d’affiches de séries suivies dans une bibliothèque de démonstration",
                     },
-                    crop: { wide: 1920 / 1200, narrow: { ratio: 893 / 600, x: 0.19, y: 0.02, w: 0.62 } },
                 },
                 {
-                    src: "/images/cinder-dashboard.webp",
+                    src: "/images/cinder-dashboard-2026-12.webp",
                     width: 1920,
-                    height: 1671,
+                    height: 2260,
                     alt: {
-                        en: "Cinder admin dashboard: library counts, maintenance jobs, and fourteen connected services all reporting OK",
-                        fr: "Tableau de bord admin de Cinder\u00a0: compteurs de la médiathèque, tâches de maintenance et quatorze services connectés, tous OK",
+                        en: "Cinder’s admin dashboard with library totals, maintenance controls and three sample movie requests awaiting approval",
+                        fr: "Tableau de bord de Cinder avec les compteurs de la médiathèque, les tâches de maintenance et trois exemples de demandes de films à valider",
                     },
-                    crop: { wide: 1920 / 1200, narrow: { ratio: 570 / 450, x: 0.59, y: 0.44, w: 0.4 } },
                 },
             ],
         },
@@ -148,6 +139,10 @@ export default {
             year: "2026",
             url: "https://tisanerie.app",
             repoUrl: "https://github.com/simonbrunou/tisanerie",
+            caption: {
+                en: "A guide to herbal teas for sleep, focus and digestion.",
+                fr: "Un guide des tisanes pour le sommeil, la concentration et la digestion.",
+            },
             summary: {
                 en: "Suggests herbal teas by need: sleep, focus, digestion. Astro, about 60 plants.",
                 fr: "Propose des tisanes selon le besoin\u00a0: sommeil, concentration, digestion. Astro, une soixantaine de plantes.",
@@ -396,9 +391,14 @@ export default {
             visit: "Open",
             source: "Source",
             new_tab: "(opens in a new tab)",
-            more_title: "Also",
+            intro: "I build teleconsultation software at Medaviz. I spent eight years at BYSTAMP working on a connected signing stamp. I also build and run my own apps.",
+            projects: "Projects",
+            projects_title: "Selected projects",
+            about: "About",
+            cv_short: "CV in French",
+            enlarge: "Enlarge",
+            close: "Close",
             experience_title: "Experience",
-            detail_label: "Full detail",
             facts_title: "Skills, education, languages",
             education_label: "Education",
             spoken_label: "Spoken languages",
@@ -416,9 +416,14 @@ export default {
             visit: "Ouvrir",
             source: "Code source",
             new_tab: "(s'ouvre dans un nouvel onglet)",
-            more_title: "Et aussi",
+            intro: "Chez Medaviz, je développe un logiciel de téléconsultation. J’ai passé huit ans chez BYSTAMP sur un tampon de signature connecté. Je crée et j’héberge aussi mes propres applis.",
+            projects: "Projets",
+            projects_title: "Mes projets",
+            about: "À propos",
+            cv_short: "Télécharger le CV",
+            enlarge: "Agrandir",
+            close: "Fermer",
             experience_title: "Parcours",
-            detail_label: "Détail complet",
             facts_title: "Compétences, formation, langues",
             education_label: "Formation",
             spoken_label: "Langues parlées",

@@ -38,7 +38,7 @@ Two things another fullstack developer could not easily claim together:
 - Voice: first person, short plain sentences, facts instead of self-praise ("committed", "motivated" and "passionate" are out), no exclamation marks, no em dashes. French is written as French, not translated line by line.
 - Brittany appears as text only (place names), never as symbols or imagery.
 - The Iris patterns listed in `docs/adr/0001-replace-iris.md` are banned.
-- No theme toggle: each surface commits to one colour mode.
+- The homepage and 404 follow the Visitor's system colour preference. The French CV keeps its print palette.
 
 ## Evidence on Hand
 
@@ -46,8 +46,9 @@ Two things another fullstack developer could not easily claim together:
 - Diversif: live at https://diversif.app (interface in French), source at https://github.com/simonbrunou/diversif.
 - Cinder: public GPLv3 repo at https://github.com/simonbrunou/cinder, v3.0, over 1,100 commits since June 2026. No public demo.
 - Tisanerie: live at https://tisanerie.app.
-- Screenshots in `images/` (WebP, provenance in the `.json` sidecars): two of the live Diversif site, and two of Simon's own Cinder instance taken on 2026-10-14 (library on the series tab, admin dashboard with every service OK), with the signed-in email hidden.
+- The four screenshots in `images/` were captured on 2026-12-14. Diversif's home page and allergen guide come from the live site. Cinder's Series tab and admin dashboard come from a local build with sample data and email addresses hidden. The JSON files beside the WebPs record the sources.
 - `photo.png` is 76×76 px. No larger photo is available yet.
+- The computer and three spot drawings are generated illustrations. The WebP sidecars record their origin.
 - No testimonials, client names or metrics exist. Do not invent any.
 
 ## Product Principles

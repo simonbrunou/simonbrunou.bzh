@@ -28,23 +28,6 @@ test("a Featured project is one with screenshots", () => {
     assert.equal(profile.isFeatured({ ...project("tisanerie"), shots: [] }), false);
 });
 
-test("Bands alternate sides by position: every second one is mirrored", () => {
-    assert.equal(profile.isMirrored(project("diversif")), false);
-    assert.equal(profile.isMirrored(project("cinder")), true);
-    assert.equal(profile.isMirrored({ ...project("cinder") }), true);
-    assert.equal(profile.isMirrored(project("tisanerie")), false);
-
-    // A new Featured project at the top flips the Bands under it.
-    const added = copy((d) => {
-        d.projects.unshift({ ...structuredClone(d.projects[0]), id: "new", name: "New" });
-    });
-    const sides = createProfile(added);
-    assert.deepEqual(
-        added.projects.filter(sides.isFeatured).map((p) => [p.id, sides.isMirrored(p)]),
-        [["new", false], ["diversif", true], ["cinder", false]],
-    );
-});
-
 test("the Main job is the longest-held one", () => {
     assert.equal(createProfile(data, "2026-12").mainJob.company.en, "BYSTAMP");
 });
@@ -167,7 +150,7 @@ test("the shape check names the missing field and its owner", () => {
     const cases = [
         [(d) => delete d.projects[1].stack, "data.js: projects[cinder].stack is missing"],
         [(d) => delete d.projects[0].details.fr, "data.js: projects[diversif].details.fr is missing"],
-        [(d) => delete d.projects[1].shots[1].crop.narrow, "data.js: projects[cinder].shots[1].crop.narrow is missing"],
+        [(d) => delete d.projects[2].caption.en, "data.js: projects[tisanerie].caption.en is missing"],
         [(d) => delete d.experience[2].positions[1].endDate, "data.js: experience[BYSTAMP].positions[1].endDate is missing"],
         [(d) => (d.experience[2].positions[0].startDate = "2017-7"), 'data.js: experience[BYSTAMP].positions[0].startDate must be a month like "2017-07"'],
         [(d) => (d.experience[0].positions[0].current = "yes"), "data.js: experience[Medaviz].positions[0].current must be true or left out"],
@@ -185,7 +168,7 @@ test("the shape check names the missing field and its owner", () => {
         [(d) => (d.experience[1].positions[0].endDate = "2025-01"), "data.js: experience[Confidential Startup].positions[0] ends before it starts"],
         [(d) => delete d.knowsAbout, "data.js: knowsAbout is missing"],
         [(d) => delete d.projects[0].palette, "data.js: projects[diversif].palette is missing"],
-        [(d) => delete d.projects[1].palette.field, "data.js: projects[cinder].palette.field is missing"],
+        [(d) => delete d.projects[1].palette.ground, "data.js: projects[cinder].palette.ground is missing"],
         [
             (d) => (d.projects[1].palette.accent = "orange"),
             'data.js: projects[cinder].palette.accent must be a colour like "#ffdbbd" or "rgba(38, 24, 10, 0.5)"',
