@@ -73,6 +73,7 @@ in `data.js`. For a Featured project add details, the CV strip palette
 French alt text. Keep WebP files in `images/` with provenance sidecars.
 List new routes in `test/site.test.js`. The current three spot drawings
 share `projects.webp`. Their positions in `styles.css` follow project IDs.
+A new row can start without a drawing.
 
 ## CV and 404
 

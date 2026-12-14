@@ -165,11 +165,18 @@ import profile, { pick as pickLang, visitorLang } from "./profile.js";
             close.append(el("span", "sr-only", ui.close), icon("close"));
             const large = img.cloneNode();
             large.loading = "eager";
-            viewer.append(close, large);
-            viewer.addEventListener("click", () => viewer.close());
+            const viewport = el("div", "pan");
+            viewport.tabIndex = 0;
+            viewport.append(large);
+            viewer.append(close, viewport);
+            close.addEventListener("click", () => viewer.close());
+            viewer.addEventListener("click", event => {
+                if (event.target === viewer) viewer.close();
+            });
             viewer.addEventListener("close", () => viewer.remove());
             root.append(viewer);
             viewer.showModal();
+            viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
         });
         return button;
     }

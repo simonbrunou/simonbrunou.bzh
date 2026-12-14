@@ -132,8 +132,8 @@ assertions, so run `npm test` after touching `site.js`. Key concerns:
   provenance sidecars and
   `OFL-*.txt` licences next to the assets are not served. No request reaches
   the filesystem, so there is no directory traversal. Boot fails, naming the
-  file, when a `shots[].src` in `data.js`, the homepage photo or drawings, `/styles.css`
-  or a font in its `@font-face` rules has no route. The CSP allows only
+  file, when a `shots[].src` in `data.js`, the homepage photo or drawings,
+  `/styles.css` or a font in its `@font-face` rules has no route. The CSP allows only
   `'self'` for styles and fonts, so no third-party font CDN and no inline
   styles.
 - **`HTML_PAGES`** in `site.js` maps each page route to its HTML file; every

@@ -48,6 +48,7 @@ Two things another fullstack developer could not easily claim together:
 - Tisanerie: live at https://tisanerie.app.
 - Screenshots in `images/` (WebP, provenance in the `.json` sidecars): two of the live Diversif site, and two of Simon's own Cinder instance taken on 2026-10-14 (library on the series tab, admin dashboard with every service OK), with the signed-in email hidden.
 - `photo.png` is 76×76 px. No larger photo is available yet.
+- The computer and three spot drawings are generated illustrations. The WebP sidecars record their origin.
 - No testimonials, client names or metrics exist. Do not invent any.
 
 ## Product Principles
