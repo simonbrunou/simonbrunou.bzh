@@ -414,7 +414,7 @@ describe("check-push-repeats-pr ends on its summary line", () => {
     // spawnSync gives the child a Unix socket as stdout, and Node drops the
     // writes still queued on it when a script calls process.exit, so a test
     // process that read late saw the output end on a difference (#175).
-    test("the largest output, read 1 s late", { timeout: 60_000 }, async () => {
+    test("the largest output, read 1 s late", { timeout: 60_000 }, async (t) => {
         const shape = shapes["an anchor of 21 nested if: keys, used 50 times"];
         const { dir, sha } = commit(Object.fromEntries(Object.values(places).map((place, i) => [`.forgejo/workflows/p${i}.yml`, anchors + place(shape)])));
         const { status, stdout, stderr } = await runWithLateReader([scriptPath, sha], dir);
@@ -426,13 +426,18 @@ describe("check-push-repeats-pr ends on its summary line", () => {
 
         // A control child prints as many lines of the same length, then
         // calls process.exit(1). If its last line still arrives, this reader
-        // is not late enough here to catch the loss, and the check above
-        // proved nothing.
+        // was not late enough on this run to catch the loss, and the check
+        // above proved nothing, so the subtest reports itself skipped. A
+        // control that starts writing only after the reader resumes, as on a
+        // busy machine, delivers every line while the reader keeps up, so
+        // failing here would turn CI red whatever the diff (#210).
         const width = Math.ceil(stdout.length / lines.length);
         const control = `for (let i = 0; i < ${differences}; i++) console.log(String(i).padEnd(${width}, "x"));\nconsole.log("control end");\nprocess.exit(1);\n`;
         const late = await runWithLateReader(["-e", control], dir);
         assert.equal(late.status, 1, late.stderr);
-        assert.doesNotMatch(late.stdout, /control end/, `the control child's last line arrived (${late.stdout.length} characters), so a reader 1 s late loses nothing on this machine`);
+        if (/control end/.test(late.stdout)) {
+            t.skip(`the control child's last line arrived (${late.stdout.length} characters), so the reader was not late enough on this run to prove the check`);
+        }
     });
 });
 
