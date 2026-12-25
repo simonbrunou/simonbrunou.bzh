@@ -207,8 +207,10 @@ that step against a stub `docker`.
   base image ships under `usr/`, comes from `node:26-alpine`: bump the
   `FROM` digest in the `Dockerfile` once a rebuilt base holds the fix (look
   for Renovate's digest PR first). A tool in the base that the server never
-  runs gets deleted in the `runtime` stage, as npm was. Scan the rebuilt
-  image locally before pushing:
+  runs gets deleted in the `runtime` stage, as npm was. The Dockerfile's
+  `runtime` stage temporarily uses `apk upgrade` for #218 until the pinned
+  base ships BusyBox 1.38.0-r12 or later. Scan the rebuilt image locally
+  before pushing:
   `trivy image --severity HIGH,CRITICAL --ignore-unfixed <image>`.
 - **`.trivyignore` is the last resort.** An entry goes there only for a CVE
   that no fixed release reachable from this `Dockerfile` fixes yet: no newer

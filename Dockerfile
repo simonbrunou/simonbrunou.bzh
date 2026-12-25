@@ -16,6 +16,11 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0
 
+# Temporary exception to the "No `apk add`" design below (#218).
+# Fetch the BusyBox wget fix from Alpine. Remove this step when the
+# pinned base ships BusyBox 1.38.0-r12 or later.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+
 # No `apk add`. The server makes no outbound requests, so it needs no CA
 # certificates. No dumb-init either: production runs the container with
 # `--init` (AGENTS.md, Deployment). That init reaps orphans, such as those a
