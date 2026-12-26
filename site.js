@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { readFile, readdir } from "node:fs/promises";
-import { randomBytes } from "node:crypto";
+import { hash, randomBytes } from "node:crypto";
 import path from "node:path";
 import siteProfile from "./profile.js";
 
@@ -51,14 +51,15 @@ const ASSET_DIRS = {
 };
 
 // Content-Type and Cache-Control for each file type the site serves.
+const REVALIDATE = "public, max-age=0, must-revalidate";
 const FILE_TYPES = {
     ".js": {
         type: "application/javascript; charset=utf-8",
-        cache: "public, max-age=0, must-revalidate",
+        cache: REVALIDATE,
     },
     ".css": {
         type: "text/css; charset=utf-8",
-        cache: "public, max-age=0, must-revalidate",
+        cache: REVALIDATE,
     },
     ".png": {
         type: "image/png",
@@ -115,6 +116,16 @@ export function staticAssets(paths) {
         assets[`/${rel}`] = { file: rel, ...FILE_TYPES[ext] };
     }
     return assets;
+}
+
+function matchesWeakETag(value, etag) {
+    if (!value) return false;
+    if (value.trim() === "*") return true;
+    const strong = etag.slice(2);
+    return value.split(",").some((item) => {
+        const tag = item.trim();
+        return tag === etag || tag === strong;
+    });
 }
 
 // HTML pages get a fresh CSP nonce on every response.
@@ -246,9 +257,18 @@ export function createSiteApp(files, profile = siteProfile) {
 
     for (const [route, meta] of Object.entries(assets)) {
         const body = files.get(meta.file);
+        // A proxy can compress the bytes in transit, so use a weak tag.
+        const etag = meta.cache === REVALIDATE
+            ? `W/"${hash("sha256", body, "base64url")}"`
+            : null;
         app.get(route, (c) => {
-            c.header("Content-Type", meta.type);
             c.header("Cache-Control", meta.cache);
+            if (etag) {
+                c.header("ETag", etag);
+                const condition = c.req.header("If-None-Match");
+                if (matchesWeakETag(condition, etag)) return c.body(null, 304);
+            }
+            c.header("Content-Type", meta.type);
             return c.body(body);
         });
     }
