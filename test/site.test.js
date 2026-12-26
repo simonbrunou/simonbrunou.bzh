@@ -175,6 +175,12 @@ test("an unknown path returns the 404 page with the nonce rules", async () => {
     }
 });
 
+function assertBaseline(res, route) {
+    for (const [name, value] of Object.entries(BASELINE)) {
+        assert.equal(res.headers.get(name), value, `${route} ${name}`);
+    }
+}
+
 test("baseline security headers are on every response", async () => {
     const routes = [
         ...HTML_RESPONSES.map(([route]) => route),
@@ -182,10 +188,7 @@ test("baseline security headers are on every response", async () => {
         ...Object.keys(assets),
     ];
     for (const route of routes) {
-        const res = await app.request(route);
-        for (const [name, value] of Object.entries(BASELINE)) {
-            assert.equal(res.headers.get(name), value, `${route} ${name}`);
-        }
+        assertBaseline(await app.request(route), route);
     }
 });
 
@@ -202,6 +205,81 @@ test("static routes keep today's Content-Type and Cache-Control", async () => {
         assert.equal(res.status, 200, route);
         assert.equal(res.headers.get("Content-Type"), type, route);
         assert.equal(res.headers.get("Cache-Control"), cache, route);
+    }
+});
+
+function weakETagOf(res) {
+    const etag = res.headers.get("ETag");
+    assert.match(etag, /^W\/"[^"]+"$/);
+    return etag;
+}
+
+test("JS and CSS revalidate with a weak ETag and a bodyless 304", async () => {
+    for (const [route, [, cache]] of Object.entries(STATIC_HEADERS)) {
+        if (cache !== REVALIDATE) continue;
+        const etag = weakETagOf(await app.request(route));
+        const res = await app.request(route, {
+            headers: { "If-None-Match": etag },
+        });
+        assert.equal(res.status, 304, route);
+        assert.equal(res.body, null, route);
+        assert.equal(res.headers.get("ETag"), etag, route);
+        assert.equal(res.headers.get("Cache-Control"), REVALIDATE, route);
+        assertBaseline(res, route);
+    }
+});
+
+test("If-None-Match accepts the strong tag, a match in a list or *", async () => {
+    const etag = weakETagOf(await app.request("/app.js"));
+    for (const value of [etag.slice(2), `"old",\t${etag}, "other"`, "*"]) {
+        const res = await app.request("/app.js", {
+            headers: { "If-None-Match": value },
+        });
+        assert.equal(res.status, 304, value);
+        assert.equal(res.body, null, value);
+    }
+});
+
+test("HEAD keeps the GET validator and omits the body on 200 and 304", async () => {
+    const etag = weakETagOf(await app.request("/styles.css"));
+    for (const [value, status] of [
+        ['"old,*,tag", W/"stale"', 200],
+        [etag, 304],
+    ]) {
+        const res = await app.request("/styles.css", {
+            method: "HEAD",
+            headers: { "If-None-Match": value },
+        });
+        assert.equal(res.status, status);
+        assert.equal(res.body, null);
+        assert.equal(res.headers.get("ETag"), etag);
+        assert.equal(res.headers.get("Cache-Control"), REVALIDATE);
+    }
+});
+
+test("ETags stay stable across app instances and change after a one-byte edit", async () => {
+    const etag = weakETagOf(await app.request("/app.js"));
+    const headers = { "If-None-Match": etag };
+    const same = await createSiteApp(files).request("/app.js", { headers });
+    assert.equal(same.status, 304);
+
+    const edited = Buffer.from(files.get("app.js"));
+    edited[0] ^= 1;
+    const next = createSiteApp(new Map(files).set("app.js", edited));
+    const res = await next.request("/app.js", { headers });
+    assert.equal(res.status, 200);
+    assert.notEqual(weakETagOf(res), etag);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), edited);
+});
+
+test("other routes ignore If-None-Match and send no ETag", async () => {
+    for (const route of ["/", "/nope", "/healthz", ...Object.keys(assets)]) {
+        if (STATIC_HEADERS[route]?.[1] === REVALIDATE) continue;
+        const res = await app.request(route, {
+            headers: { "If-None-Match": "*" },
+        });
+        assert.equal(res.status, route === "/nope" ? 404 : 200, route);
+        assert.equal(res.headers.has("ETag"), false, route);
     }
 });
 
